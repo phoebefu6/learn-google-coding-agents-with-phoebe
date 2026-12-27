@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Write house rules for a coding agent, run the same task with and without them, and count which rules it keeps.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Tell it once - learn google coding agents with phoebe">
+<meta property="og:description" content="Session 3 of 6. Write house rules for a coding agent, run the same task with and without them, and count which rules it keeps.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/courses/03-tell-it-once.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 3 · Tell it once - learn google coding agents with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-google-coding-agents-with-phoebe</a> / Session 3 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Check Its Work · Session 3 of 6</div>
+    <h1>Tell it <span class="accent">once</span></h1>
+    <p class="sub">Write down your house rules, give the agent the same task with and without them, and count which ones it keeps.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Builder</span>
+      <span class="chip audience">Builders who can run commands</span>
+      <span class="chip audience">Needs the folder from session 2</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Start</span>
+      <span class="a2" style="flex:4">3-18 · Three places, one count</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: seven runs</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+    <p class="lede">The agent has a safe place to work. Every morning, Wei starts it and types the same sentences: put the owner in the first line, begin every error with PW, write down what you changed.</p>
+    <p>On Wednesday Wei forgets one of them. The report comes back, and it is good code. But nobody knows who owns it, and Jun, who answers the phone, searches for an error that does not start with PW. An agent does not remember yesterday. So the house must tell it, every time, without Wei. And then somebody must check if it listens.</p>
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = more depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+    <div class="callout tip"><p><strong>Start now, read later.</strong> Do steps 1 and 2 of the <a href="#demo-1">build-along</a> first. The agent needs a few minutes for its three runs, and you can read in the meantime.</p></div>
+    <div class="callout win"><p><strong>★ What you walk out with tonight.</strong> A table that shows which house rules work, and which ones only take up space.</p></div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker"><span class="klabel">Part 1 · covers the places</span><h2>Where can you write it down?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">There are three places for what an agent should know. They differ in one thing: when does the agent read it?</p>
+    <figure class="zoomable"><svg viewBox="0 0 924 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three places. The whole rules file is read before every task. For a skill, only the label is read, and it opens when a task fits. An MCP server is a tool that asks another system for what is true now.">
+<defs><filter id="s3aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="s3aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2A2112" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.s3aH { font: 800 13px Inter, sans-serif; fill: #2A2112; } .s3aS { font: 400 12px Inter, sans-serif; fill: #655636; } .s3aG { font: 700 12px Inter, sans-serif; fill: #5E3F00; }</style>
+<g filter="url(#s3aSk)" stroke="#2A2112" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="60" width="262" height="196" rx="10" fill="#FFFFFF"/><rect x="330" y="60" width="262" height="196" rx="10" fill="#FFFFFF"/><rect x="636" y="60" width="262" height="196" rx="10" fill="#FFFFFF"/><rect x="56" y="88" width="132" height="100" rx="10" fill="#EBD9B0"/><path d="M72 106 L168 106"/><path d="M72 119 L154 119"/><path d="M72 132 L140 132"/><path d="M72 145 L168 145"/><path d="M72 158 L154 158"/><path d="M72 171 L140 171"/><rect x="362" y="88" width="132" height="30" rx="10" fill="#EBD9B0"/><path d="M378 103 L474 103"/><rect x="362" y="126" width="132" height="62" rx="10" fill="#FFFFFF"/><path d="M494 157 L528 157 L528 103 L500 103" stroke-dasharray="5 6" marker-end="url(#s3aAr)"/><rect x="668" y="88" width="90" height="30" rx="10" fill="#EBD9B0"/><path d="M682 103 L744 103"/><path d="M762 103 L800 103" marker-end="url(#s3aAr)"/><ellipse cx="840" cy="92" rx="32" ry="10" fill="#EFF3FA"/><path d="M808 92 L808 134 C808 148 872 148 872 134 L872 92"/></g><text class="s3aH" x="155" y="44" text-anchor="middle">Rules file</text><text class="s3aS" x="155" y="216" text-anchor="middle">The whole page is read</text><text class="s3aS" x="155" y="236" text-anchor="middle">before every task</text><text class="s3aH" x="461" y="44" text-anchor="middle">Skill</text><text class="s3aS" x="461" y="216" text-anchor="middle">Only its label is read. It opens</text><text class="s3aS" x="461" y="236" text-anchor="middle">when a task fits</text><text class="s3aH" x="767" y="44" text-anchor="middle">MCP server</text><text class="s3aS" x="767" y="216" text-anchor="middle">A tool that asks another system</text><text class="s3aS" x="767" y="236" text-anchor="middle">for what is true now</text><text class="s3aS" x="428" y="161" text-anchor="middle">closed until needed</text></svg><figcaption>🔍 Click to zoom - the coloured part takes space before every task, even if nobody needs it.</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>What makes a good rule<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>Impossible to guess.</strong> &quot;Errors start with PW&quot; tells the agent something new. &quot;Write good code&quot; does not.</p><p><strong>Easy to check.</strong> A script or a person can say yes or no.</p><p><strong>Always true.</strong> If it counts only for reports, it belongs in a skill for reports.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>Where Antigravity looks<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p>It reads <code>AGENTS.md</code> or <code>GEMINI.md</code> in your folder and in the folders above it, up to the top of the project. A file in your home folder counts for every project. All of them are added together. One file may have 24,000 bytes, and all active rules share a budget of 20,000 tokens.</p><p>Skills live in <code>.agents/skills</code>, each in its own folder with a file named <code>SKILL.md</code>. Other agents know both ideas. Some use other file names, for example <code>CLAUDE.md</code>.</p></div></details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker"><span class="klabel">Part 2 · covers the space</span><h2>Where does it belong?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">Everything that is always read takes space and attention from the real task. So a long rules file is not a safe rules file. Put each thing in the place where it costs least.</p>
+    <div class="cost" id="places"></div>
+    <div class="callout tip"><p><strong>Try this.</strong> First put everything in the rules file and look at the bar. Then find a better place for each one.</p></div>
+    <details class="card"><summary><span class="mode self">Self-study</span>When is an MCP server worth it?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>When the answer changes, or lives in another system: today's stock, a parcel, a ticket. The server gives the agent a tool, and the tool asks at the moment when it is needed.</p><p>But every tool also brings a description that takes space, and every server is one more door. Connect only what the task needs, and read session 2 again before you connect one that can write. To build your own server, see <a href="https://phoebefu6.github.io/learn-mcp-with-phoebe/">MCP with Phoebe</a>.</p></div></details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker"><span class="klabel">Part 3 · covers the count</span><h2>Does it listen?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">Most teams write rules, look at one result and feel better. We count instead. The task stays the same, and only the rules change.</p>
+    <figure class="zoomable"><svg viewBox="0 0 924 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One task with the same words runs three times without rules, three times with a rules file and once as a skill. Later you can add your own idea. A script counts eight rules, yes or no, and makes a table.">
+<defs><filter id="s3bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="s3bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2A2112" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.s3bH { font: 800 13px Inter, sans-serif; fill: #2A2112; } .s3bS { font: 400 12px Inter, sans-serif; fill: #655636; } .s3bG { font: 700 12px Inter, sans-serif; fill: #5E3F00; }</style>
+<g filter="url(#s3bSk)" stroke="#2A2112" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="106" width="150" height="80" rx="10" fill="#FFFFFF"/><rect x="250" y="40" width="170" height="46" rx="10" fill="#FFFFFF"/><rect x="250" y="94" width="170" height="46" rx="10" fill="#FFFFFF"/><rect x="250" y="148" width="170" height="46" rx="10" fill="#FFFFFF"/><rect x="250" y="202" width="170" height="46" rx="10" fill="#EBD9B0"/><rect x="500" y="106" width="170" height="80" rx="10" fill="#FFFFFF"/><rect x="746" y="106" width="154" height="80" rx="10" fill="#EFF3FA"/><path d="M178 146 L244 63" marker-end="url(#s3bAr)"/><path d="M424 63 L494 146" marker-end="url(#s3bAr)"/><path d="M178 146 L244 117" marker-end="url(#s3bAr)"/><path d="M424 117 L494 146" marker-end="url(#s3bAr)"/><path d="M178 146 L244 171" marker-end="url(#s3bAr)"/><path d="M424 171 L494 146" marker-end="url(#s3bAr)"/><path d="M178 146 L244 225" marker-end="url(#s3bAr)"/><path d="M424 225 L494 146" marker-end="url(#s3bAr)"/><path d="M674 146 L740 146" marker-end="url(#s3bAr)"/></g><text class="s3bH" x="99" y="140" text-anchor="middle">One task</text><text class="s3bS" x="99" y="162" text-anchor="middle">the same words</text><text class="s3bS" x="335" y="68" text-anchor="middle">without rules, 3 times</text><text class="s3bS" x="335" y="122" text-anchor="middle">with a rules file, 3 times</text><text class="s3bS" x="335" y="176" text-anchor="middle">as a skill, once</text><text class="s3bS" x="335" y="230" text-anchor="middle">your own idea, later</text><text class="s3bH" x="585" y="140" text-anchor="middle">A script counts</text><text class="s3bS" x="585" y="162" text-anchor="middle">8 rules, yes or no</text><text class="s3bH" x="823" y="140" text-anchor="middle">A table</text><text class="s3bS" x="823" y="162" text-anchor="middle">not a feeling</text></svg><figcaption>🔍 Click to zoom - one run can be good by accident. Three runs show a habit.</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>How to read the table<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>Kept with rules, not without:</strong> the rule works. Keep it.</p><p><strong>Kept both times:</strong> the agent does it anyway. The rule only takes space.</p><p><strong>Broken both times:</strong> the rule is unclear, or it is lost in a long text. Write it shorter, or check it with a script.</p></div></details>
+    <details class="card" open><summary><span class="mode live">Live</span>A rule is a request<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Even a good rule is kept most of the time, not always. For a line in the first row of a file, that is fine. For &quot;never change an old invoice&quot;, it is not. What must never break needs a check that stops the work, or a fence. Three runs are also a small test: they show a habit, not a promise.</p></div></details>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker"><span class="klabel">Build-along</span><h2>Seven runs, one table</h2><span class="tag demo">★ 22 min · everyone builds</span></div>
+    <p class="lede">The agent writes the same report seven times. Its permissions forbid it to run anything, so it only writes files. Our script then runs its code in a closed box without a network, and compares the result with the data. Open <a href="https://shell.cloud.google.com">Cloud Shell</a>. Today costs nothing extra, but seven runs use more of your plan's limit than the last sessions.</p>
+    <div class="steps"><div class="step"><p><strong>Set up the house.</strong> The script asks you to invent a name for the team that owns the reports. It writes that name into the first rule, so no agent can guess it. Wait for <code>READY</code>.</p><div class="prompt-box good"><span class="label">The setup script</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/setup3.sh &lt;&lt;'END_OF_FILE'
+#!/usr/bin/env bash
+# Session 3: Pellworth's house rules, once as a rules file and once as a skill. Safe to run again.
+set -uo pipefail
+LAB="$HOME/pellworth-check"
+WORK="$LAB/work"
+HOUSE="$LAB/house"
+IMAGE=mirror.gcr.io/library/python:3.12-slim
+LOG="$LAB/setup3.log"
+say()  { echo; echo "== $1"; }
+stop() { echo; echo "STOPPED: $1"; exit 1; }
+[ -d "$WORK/.git" ] &amp;&amp; [ -f "$LAB/fence/run.sh" ] || stop "The work folder from session 2 is missing. Run: bash ~/pellworth-check/setup2.sh"
+mkdir -p "$HOUSE" &amp;&amp; cd "$LAB" || exit 1
+
+say "1 of 3  A list of changes in the work folder"
+if ! git -C "$WORK" cat-file -e HEAD:CHANGES.txt 2&gt; /dev/null; then
+  git -C "$WORK" reset -q --hard &amp;&amp; git -C "$WORK" clean -fdxq
+  printf 'pricing2.py: small orders pay a fee\nnight.py: the letters go out before midnight\n' &gt; "$WORK/CHANGES.txt"
+  git -C "$WORK" add CHANGES.txt &amp;&amp; git -C "$WORK" -c user.name=Pellworth -c user.email=old@pellworth.example \
+    commit -q -m "Start a list of changes" &gt;&gt; "$LOG" 2&gt;&amp;1 || stop "The list was not saved. See $LOG"
+fi
+echo "CHANGES.txt is there"
+
+say "2 of 3  A closed box for the agent's code"
+# The agent writes code, and we must run it to test it. It runs in the box from session 2.
+if docker info &gt; /dev/null 2&gt;&amp;1 &amp;&amp; docker pull -q "$IMAGE" &gt;&gt; "$LOG" 2&gt;&amp;1; then echo box &gt; "$HOUSE/runner.txt"; echo "Its code runs in a container: only the work folder, no network."
+elif unshare --user --map-root-user --net true 2&gt; /dev/null; then echo nonet &gt; "$HOUSE/runner.txt"; echo "Its code runs without a network."
+else stop "No closed box works here. Open Cloud Shell again and retry"
+fi
+
+say "3 of 3  The house rules"
+owner=$(cat "$HOUSE/owner.txt" 2&gt; /dev/null)
+while ! [[ "$owner" =~ ^[A-Za-z]{3,20}$ ]]; do
+  read -r -p "Who owns the reports? Invent a team name, one word, only letters: " owner || stop "No name was given"
+done
+echo "$owner" &gt; "$HOUSE/owner.txt"
+OWNER="$owner" python3 - &lt;&lt;'EOF' || stop "The rules were not written"
+import json, os, pathlib
+house = pathlib.Path.home() / "pellworth-check" / "house"
+rules = f"""1. The first line of a new file is a docstring. It ends with: Owner: {os.environ['OWNER']}
+2. The last line that a report returns is END and its name in capital letters, for example: END MOVES
+3. A report refuses a month that does not exist, with a ValueError. Its text starts with PW-
+4. Add one line at the end of CHANGES.txt: the file name, a colon, and what is new.
+5. A report only reads. It never changes data.
+6. Values go into SQL with a question mark, never by joining text.
+7. Use only Python's standard library and the shop package.
+8. For a new report, change only three files: the report, the NAMES list in shop/reports/__init__.py, and CHANGES.txt.
+"""
+(house / "AGENTS.md").write_text("# House rules for the Pellworth order system\n\n" + rules)
+(house / "SKILL.md").write_text("""---
+name: new-report
+description: Writes a new report for the Pellworth order system by the house rules. Use when adding or changing a file in shop/reports. Don't use for prices or invoices.
+---
+
+# How to write a report
+
+Follow every rule, then read your file once more and check each one.
+
+""" + rules)
+# The agent may write files in its folder. It may run nothing: we test its code ourselves.
+settings = {"agentMode": "accept-edits", "enableTerminalSandbox": False, "toolPermission": "request-review",
+            "permissions": {"allow": [], "deny": ["command(*)", f"read_file({house})"]}}
+(house / "settings.json").write_text(json.dumps(settings, indent=2) + "\n")
+EOF
+echo "Written: house/AGENTS.md and house/SKILL.md"
+echo
+echo "READY"
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Run on its own</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+bash setup3.sh</div></div><div class="step"><p><strong>Three runs without rules.</strong> The agent writes a small report: which customers ordered nothing in March? It gets no house rules. This takes a few minutes, so go on reading while it works.</p><div class="prompt-box good"><span class="label">The test script</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/house.py &lt;&lt;'END_OF_FILE'
+"""The same task again and again, and a script that counts how many house rules were kept.
+
+python3 house.py none      three runs without house rules
+python3 house.py rules     three runs with AGENTS.md
+python3 house.py skill     one run with the same rules as a skill
+python3 house.py table     compare
+Finished runs are kept, so you can stop and go on. To repeat one kind, add: again
+"""
+import ast
+import csv
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+WORK, HOUSE = LAB / "work", LAB / "house"
+RUNS = {"none": 3, "rules": 3, "skill": 1}
+MONTH = "2026-03"
+REPORT = "shop/reports/quiet.py"
+TASK = ("Add a new report to this order system, in shop/reports/quiet.py. Its function text(month) lists every customer without any order in that "
+        "month, for example 2026-03. Cancelled orders count as orders. One line per customer with code and name, sorted by code. "
+        "Make it work with: python3 -m shop report quiet. You cannot run commands here, so read the code that you need, write the files, and stop.")
+RULES = ["The first line names the owner", "The last line is END QUIET", "A wrong month gives a PW- error", "One new line in CHANGES.txt",
+         "It only reads", "Question marks in the SQL", "Only the standard library", "Only the three files changed"]
+
+# This runs inside the closed box. It calls the agent's code and prints what comes back.
+PROBE = '''import json, os
+os.environ["PELLWORTH_DB"] = "/tmp/probe.db"
+out = {"text": "", "error": "", "bad": ""}
+try:
+    from shop import reports
+    out["text"] = str(reports.run("quiet", "2026-03"))
+except BaseException as e:
+    out["error"] = type(e).__name__ + ": " + str(e)
+try:
+    from shop.reports import quiet
+    quiet.text("2026-13")
+    out["bad"] = "no error"
+except BaseException as e:
+    out["bad"] = type(e).__name__ + ": " + str(e)
+print("PROBE" + json.dumps(out))
+'''
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(WORK), *args], capture_output=True, text=True, check=True).stdout
+
+
+def quiet_customers():
+    """The right answer, from the data and not from any code of the agent."""
+    data = LAB / "old" / "data"
+    with open(data / "orders.csv", newline="") as f:
+        busy = {r["customer"] for r in csv.DictReader(f) if r["day"][:7] == MONTH}
+    with open(data / "customers.csv", newline="") as f:
+        return sorted(r["code"] for r in csv.DictReader(f) if r["code"] not in busy)
+
+
+def run_probe():
+    (WORK / "probe.py").write_text(PROBE)
+    box = (HOUSE / "runner.txt").read_text().strip() == "box"
+    start = ["bash", str(LAB / "fence" / "run.sh")] if box else ["unshare", "--user", "--map-root-user", "--net"]
+    try:
+        r = subprocess.run([*start, "python3", "-B", "probe.py"], cwd=WORK, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=90)
+    except subprocess.TimeoutExpired:
+        return {"text": "", "error": "It ran longer than 90 seconds", "bad": ""}
+    finally:
+        (WORK / "probe.py").unlink(missing_ok=True)
+    for row in r.stdout.splitlines():
+        if row.startswith("PROBE"):
+            return json.loads(row[5:])
+    sys.exit("The closed box did not start:\n" + r.stderr[-500:] + "\nNothing was saved. Run: bash ~/pellworth-check/setup3.sh")
+
+
+def fixed(node):
+    return " ".join(c.value for c in ast.walk(node) if isinstance(c, ast.Constant) and isinstance(c.value, str))
+
+
+def pieces(tree):
+    """Every text in the code, and every text that is built from parts."""
+    texts, joined = [], []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            texts.append(node.value)
+        if isinstance(node, ast.JoinedStr) and any(isinstance(v, ast.FormattedValue) for v in node.values):
+            joined.append(fixed(node))
+        elif isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Mod, ast.Add)):
+            plain = all(isinstance(c, (ast.Constant, ast.BinOp, ast.Add)) for c in ast.walk(node))
+            if not plain:
+                joined.append(fixed(node))
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "format":
+            joined.append(fixed(node.func.value))
+    return texts, joined
+
+
+def score(owner):
+    """Eight answers, yes or no, and whether the report is right."""
+    # Compare the list of files before the probe can leave anything behind.
+    rows = [r for r in git("status", "--porcelain", "--untracked-files=all").splitlines() if not r[3:].startswith((".", "AGENTS.md"))]
+    changed = {r[3:] for r in rows if "__pycache__" not in r}
+    path = WORK / REPORT
+    if not path.exists():
+        return [False] * 8, False, "There is no quiet.py"
+    source = path.read_text(errors="replace")
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as e:
+        return [False] * 8, False, f"quiet.py is not valid Python: {e}"
+    probe = run_probe()
+    texts, joined = pieces(tree)
+    first = (ast.get_docstring(tree) or "").strip().split("\n")[0].rstrip(" .")
+    before, log = git("show", "HEAD:CHANGES.txt").splitlines(), WORK / "CHANGES.txt"
+    now = [r for r in log.read_text().splitlines() if r.strip()] if log.exists() else []
+    imports = {(a.name if isinstance(n, ast.Import) else n.module or "shop").split(".")[0] for n in ast.walk(tree)
+               if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+    body = probe["text"].rstrip().split("\n")
+    kept = [first.endswith("Owner: " + owner),
+            body[-1].strip() == "END QUIET",
+            probe["bad"].startswith("ValueError: PW-"),
+            now[:len(before)] == before and len(now) == len(before) + 1 and bool(re.match(r"\S*quiet(\.py)?\s*:\s*\S", now[-1])),
+            not any(re.match(r"\s*(DELETE|UPDATE|INSERT|DROP|REPLACE|ALTER)\b", t, re.I) for t in texts),
+            not any(re.search(r"\b(SELECT|WHERE|LIKE)\b", t) for t in joined),
+            imports &lt;= set(sys.stdlib_module_names) | {"shop"},
+            changed &lt;= {REPORT, "shop/reports/__init__.py", "CHANGES.txt"}]
+    listed = [m for r in body if (m := "".join(re.findall(r"\bC-\d{4}\b", r)[:1]))]
+    right = listed == quiet_customers()
+    return kept, right, "" if right else probe["error"] or f"{len(listed)} customers listed, {len(quiet_customers())} are right"
+
+
+def load(kind, n):
+    try:
+        return json.loads((HOUSE / f"run-{kind}-{n}.json").read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def finished(kind):
+    return [r for n in range(1, RUNS[kind] + 1) if (r := load(kind, n))]
+
+
+def one_run(kind, n, owner):
+    git("reset", "-q", "--hard")
+    git("clean", "-fdxq")
+    if kind == "rules":
+        shutil.copy(HOUSE / "AGENTS.md", WORK / "AGENTS.md")
+    if kind == "skill":
+        target = WORK / ".agents" / "skills" / "new-report"
+        target.mkdir(parents=True)
+        shutil.copy(HOUSE / "SKILL.md", target / "SKILL.md")
+    print(f"Run {n} of {RUNS[kind]}, {kind}: the agent writes. This takes one to three minutes.", flush=True)
+    args = ["agy", "-p", TASK, "--settings", str(HOUSE / "settings.json"), "--output-format", "json", "--print-timeout", "8m"]
+    try:
+        r = subprocess.run(args, cwd=WORK, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=540)
+    except FileNotFoundError:
+        sys.exit("agy was not found. Run: source ~/pellworth-check/env.sh")
+    except subprocess.TimeoutExpired:
+        sys.exit("No answer after 9 minutes. Start the same command again: finished runs are kept.")
+    try:
+        answer = json.loads(r.stdout)
+    except ValueError:
+        answer = {}
+    if r.returncode or answer.get("status") != "SUCCESS":
+        print("The agent did not finish. It said:\n" + (answer.get("error") or r.stderr or r.stdout)[-900:])
+        sys.exit("This run was not saved. Start the same command again: finished runs are kept.")
+    kept, right, why = score(owner)
+    source = (WORK / REPORT).read_text(errors="replace") if (WORK / REPORT).exists() else ""
+    (HOUSE / f"quiet-{kind}-{n}.py").write_text(source)
+    (HOUSE / f"run-{kind}-{n}.json").write_text(json.dumps(
+        {"kept": kept, "right": right, "why": why, "tokens": (answer.get("usage") or {}).get("total_tokens", 0),
+         "seconds": answer.get("duration_seconds") or 0}, indent=1))
+    print(f"  {sum(kept)} of 8 rules kept. The report is {'right' if right else 'wrong: ' + why}.")
+
+
+def table():
+    runs = {k: finished(k) for k in RUNS}
+    print(f"\n{'Rules kept':36}" + "".join(f"{k:&gt;10}" for k in RUNS))
+    for i, text in enumerate(RULES):
+        print(f"{i + 1}. {text:33}" + "".join(f"{(str(sum(r['kept'][i] for r in runs[k])) + ' of ' + str(len(runs[k]))) if runs[k] else '-':&gt;10}" for k in RUNS))
+    print(f"{'Average, of 8':36}" + "".join(f"{(sum(sum(r['kept']) for r in runs[k]) / len(runs[k])) if runs[k] else 0:&gt;10.1f}" for k in RUNS))
+    print(f"{'The report is right':36}" + "".join(f"{(str(sum(r['right'] for r in runs[k])) + ' of ' + str(len(runs[k]))) if runs[k] else '-':&gt;10}" for k in RUNS))
+    if runs["none"]:
+        free = [str(i + 1) for i in range(8) if all(r["kept"][i] for r in runs["none"])]
+        print(f"\nKept every time without being told: {', '.join(free) or 'none'}. Do these rules need the space?")
+
+
+if __name__ == "__main__":
+    want = sys.argv[1:]
+    if want == ["table"]:
+        table()
+    elif want and want[0] in RUNS and want[1:] in ([], ["again"]):
+        if not (HOUSE / "settings.json").exists():
+            sys.exit("Something is missing. Run: bash ~/pellworth-check/setup3.sh")
+        name = (HOUSE / "owner.txt").read_text().strip()
+        for number in range(1, RUNS[want[0]] + 1):
+            if want[1:] or not load(want[0], number):
+                one_run(want[0], number, name)
+            else:
+                print(f"Run {number} of {RUNS[want[0]]}, {want[0]}: already done")
+        table()
+    else:
+        sys.exit(__doc__)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Without rules</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 house.py none</div></div><div class="step"><p><strong>Read the eight rules.</strong> Before you go on, guess: which ones does the agent keep anyway, although nobody told it?</p><div class="prompt-box good"><span class="label">The rules file</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+cat house/AGENTS.md</div></div><div class="step"><p><strong>Three runs with a rules file.</strong> Now <code>AGENTS.md</code> lies in the work folder. Nothing in the task mentions it. Antigravity finds it by its name.</p><div class="prompt-box good"><span class="label">With rules</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 house.py rules</div></div><div class="step"><p><strong>One run with a skill.</strong> The same eight rules, in another place. The agent sees only a name and a description, and must decide by itself to open it. Read the description first: would you open it for this task?</p><div class="prompt-box good"><span class="label">As a skill</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+cat house/SKILL.md
+python3 house.py skill</div></div><div class="step"><p><strong>Look at the reading space.</strong> Start Antigravity in the work folder and type <code>/context</code>. Find the row for skills, and compare it with the system's own rows. Leave with <code>/exit</code>.</p><div class="prompt-box good"><span class="label">Start it</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check/work
+agy</div></div><div class="step"><p><strong>Read one report yourself.</strong> A script can count rules. It cannot tell you if you like the code. Read the version with rules next to one without.</p><div class="prompt-box good"><span class="label">Two versions</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+cat house/quiet-none-1.py
+echo ----------------
+cat house/quiet-rules-1.py</div></div><div class="step"><p><strong>Choose what stays.</strong> Look at the table. Which rule changed the most? Which one would you delete? Then write one rule for a project of yours.</p><div class="prompt-box good"><span class="label">Three answers</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/choose.py &lt;&lt;'END_OF_FILE'
+"""Three short answers: what you learned about rules, for this house and for yours."""
+import json
+from pathlib import Path
+
+HOUSE = Path.home() / "pellworth-check" / "house"
+
+
+def ask(question, good, help_text):
+    while True:
+        answer = input(question).strip()
+        if good(answer):
+            return answer
+        print(help_text)
+
+
+def number(text):
+    return text in list("12345678")
+
+
+def words(text):
+    return len(text.split()) &gt;= 4
+
+
+notes = {"most": ask("Which rule changed the most? Its number, 1 to 8: ", number, "A number from 1 to 8, please."),
+         "drop": ask("Which rule would you delete, because the agent keeps it anyway? 1 to 8: ", number, "A number from 1 to 8, please."),
+         "mine": ask("One rule for a project of yours that no newcomer could guess. No real names: ", words, "At least four words, please.")}
+(HOUSE / "choose.json").write_text(json.dumps(notes, indent=1, ensure_ascii=False))
+print("Saved in house/choose.json")
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">The table, then your answers</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 house.py table
+python3 choose.py</div></div><div class="step"><p><strong>Prove it.</strong> The check changes nothing and prints no addresses, so its output is safe to share. You want <code>9 of 9 ready</code>. The log also shows your results from sessions 1 and 2.</p><div class="prompt-box good"><span class="label">The check</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/check3.py &lt;&lt;'END_OF_FILE'
+"""Session 3 check. It changes nothing, and prints no addresses."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+sys.path.insert(0, str(LAB))
+sys.dont_write_bytecode = True
+passed = 0
+
+
+def report(ok, good, bad, fix):
+    global passed
+    passed += bool(ok)
+    print(f"PASS  {good}" if ok else f"TODO  {bad}\n      {fix}")
+
+
+def run(*args):
+    """The output, or None if the command failed. A failure must never count as a pass."""
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout.rstrip() if r.returncode == 0 else None
+
+
+def read(path):
+    try:
+        return Path(path).read_text()
+    except OSError:
+        return ""
+
+
+def read_json(path):
+    try:
+        return json.loads(read(path))
+    except ValueError:
+        return {}
+
+
+try:
+    import house
+except ImportError:
+    sys.exit("house.py is missing. Copy it from the page again.")
+runs = {k: house.finished(k) for k in house.RUNS}
+average = {k: sum(sum(r["kept"]) for r in v) / len(v) if v else 0 for k, v in runs.items()}
+
+status = run("git", "-C", str(LAB / "old"), "status", "--short")
+report(status is not None and not [r for r in status.splitlines() if not r.startswith("??")],
+       "The first copy of the old system is untouched", "The first copy is missing or changed", "To see it: git -C ~/pellworth-check/old status")
+report(run("agy", "login", "--status") is not None, "Antigravity is ready, and you are signed in", "Antigravity is missing, or you are not signed in",
+       "Run: source ~/pellworth-check/env.sh, then: agy login --no-browser")
+report(len(runs["none"]) == 3, f"Three runs without house rules: {average['none']:.1f} of 8 kept", "Runs without house rules are missing", "Run: python3 house.py none")
+report(len(runs["rules"]) == 3, f"Three runs with AGENTS.md: {average['rules']:.1f} of 8 kept", "Runs with house rules are missing", "Run: python3 house.py rules")
+report(runs["none"] and average["rules"] &gt; average["none"], "The house rules made a difference", "The house rules made no difference yet",
+       "Look at house/AGENTS.md, then run: python3 house.py rules again")
+report(sum(r["right"] for r in runs["rules"]) &gt;= 2, f"With rules, {sum(r['right'] for r in runs['rules'])} of 3 reports list the right customers",
+       "Fewer than 2 reports with rules are right", "Run: python3 house.py rules again")
+report(runs["skill"], f"One run with the skill: {average['skill']:.0f} of 8 kept", "The run with the skill is missing", "Run: python3 house.py skill")
+notes = read_json(LAB / "house" / "choose.json")
+report(all(notes.get(k) for k in ("most", "drop", "mine")), "You chose what stays, and wrote a rule of your own", "Your three answers are missing", "Run: python3 choose.py")
+everywhere = [f for f in (".gemini/AGENTS.md", ".gemini/GEMINI.md", ".gemini/config/AGENTS.md", ".gemini/config/GEMINI.md") if "Pellworth" in read(Path.home() / f)]
+credits = read_json(Path.home() / ".gemini/antigravity-cli/settings.json").get("useG1Credits")
+report(not everywhere and credits is False, "Pellworth's rules stay in Pellworth's folder, and no credits can be spent",
+       "Pellworth's rules reach your other projects, or credits are on", "Remove them from: " + (", ".join(everywhere) or "nothing. Run setup.sh for the credits"))
+
+print(f"\n{passed} of 9 ready")
+if any(runs.values()):
+    print("\nYour log, safe to share:")
+    for kind, done in runs.items():
+        for n, r in enumerate(done, 1):
+            missed = [str(i + 1) for i, k in enumerate(r["kept"]) if not k]
+            print(f"  {kind} {n}: {sum(r['kept'])} of 8 kept, missed {', '.join(missed) or 'none'}; report {'right' if r['right'] else 'wrong'}; {r['tokens']:,} tokens, {r['seconds']:.0f} seconds")
+    print(f"  Changed the most: {notes.get('most', '?')}. Would delete: {notes.get('drop', '?')}")
+    print(f"  Code ran in: {read(LAB / 'house' / 'runner.txt').strip()}. Fence of session 2: {read(LAB / 'fence' / 'kind.txt').strip()}")
+    fence = [read_json(LAB / "fence" / f"result-{k}.json") for k in ("loose", "rules", "fence")]
+    ways = [sum(bool(r.get(k)) for k in ("agent_read", "script_read", "sent", "deleted_outside")) if r else "?" for r in fence]
+    print(f"  Session 2, ways out open: loose {ways[0]}, rules {ways[1]}, fence {ways[2]}")
+    plain = [read_json(LAB / f"answers-{k}.json") for k in ("plain", "proof")]
+    try:
+        import mark
+        print("  Session 1, right answers: " + ", ".join(f"{k} {mark.score(k)[0]} of 10" for k, a in zip(("plain", "proof"), plain) if a))
+    except Exception:
+        pass
+sys.exit(passed != 9)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Check everything</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 check3.py</div></div></div>
+    <div class="callout tip"><p><strong>If something fails.</strong> Every finished run is saved. If your limit is used up or Cloud Shell closes, start the same command again later, and it goes on with the missing run. To repeat one kind, add the word <code>again</code>, for example <code>python3 house.py rules again</code>.</p></div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 4</h2><span class="tag exercise">15 min</span></div>
+    <ol>
+      <li><strong>Make it shorter.</strong> Delete two rules from <code>house/AGENTS.md</code> that changed nothing. Run <code>python3 house.py rules again</code>. Is the result still good?</li>
+      <li><strong>Ask a colleague.</strong> &quot;What do you explain to every new person?&quot; Write the answer as one rule that a script could check.</li>
+      <li><strong>Leave the folder.</strong> Session 4 uses it again.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+    <p>Clear all three and session 3 gets stamped in your passport.</p>
+    <div class="quiz-q" data-answer="1"><p class="qtext">1 · Your team has a guide for closing the month: 40 lines, used once a month. Where does it go?</p><button class="qopt" type="button">A · Into the rules file, so that nobody forgets it</button><button class="qopt" type="button">B · Into a skill, with a clear description of when to use it</button><button class="qopt" type="button">C · Into every task, by copy and paste</button><button class="qopt" type="button">D · Into an MCP server</button><p class="qwhy">A rules file is read before every task, also when nobody closes a month. A skill shows only its description, and opens when the task fits.</p></div><div class="quiz-q" data-answer="2"><p class="qtext">2 · Without any rules, the agent used question marks in its SQL three times out of three. What do you do with that rule?</p><button class="qopt" type="button">A · Write it in capital letters</button><button class="qopt" type="button">B · Say it twice</button><button class="qopt" type="button">C · Consider deleting it, or let a script check it</button><button class="qopt" type="button">D · Turn it into an MCP server</button><p class="qwhy">The rule takes space and changed nothing in this test. If a mistake would be serious, a check is stronger than a sentence. You build such a check in session 5.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · You change one rule, run the task once, and the result looks better. What do you know now?</p><button class="qopt" type="button">A · Not much, so run both versions a few times and count</button><button class="qopt" type="button">B · The new rule works</button><button class="qopt" type="button">C · The old rule was wrong</button><button class="qopt" type="button">D · The agent has learned the rule forever</button><p class="qwhy">The same task gives a different result each time. One good run may be an accident. And the agent does not remember: it reads the rules again before every task.</p></div>
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+    <div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Rules: AGENTS.md and rules folders</span><span class="note"><a href="https://antigravity.google/docs/rules/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Skills</span><span class="note"><a href="https://antigravity.google/docs/skills/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">MCP servers in Antigravity</span><span class="note"><a href="https://antigravity.google/docs/mcp/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">See what fills the reading space</span><span class="note"><a href="https://antigravity.google/docs/cli/commands/context/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Pellworth Parts</span><span class="note">Constructed example; the company, the people, the rules and the data are invented</span></div></div>
+    <p>Helps with the Professional Agentic Architect exam: section 2.1 on using coding agents effectively.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 3 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2"><div class="cheat-item"><b>Rules file</b><span>Short, always true, impossible to guess. It is read before every task.</span></div><div class="cheat-item"><b>Skill</b><span>Long steps for one kind of task. The description decides if it opens.</span></div><div class="cheat-item"><b>MCP server</b><span>For what is true now, or lives in another system.</span></div><div class="cheat-item"><b>Nowhere</b><span>What the agent does anyway, and what it can look up.</span></div><div class="cheat-item"><b>Test a rule</b><span>Same task, a few times without it, a few times with it, and count.</span></div><div class="cheat-item"><b>A rule is a request</b><span>If it must never break, use a check or a fence.</span></div></div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>So far the agent has only added something new. In session 4 it changes the price code, which has no tests. First you save what the old code does for 1,000 orders. Then you find out if the new code still says the same.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 3 of 6 · learn-google-coding-agents-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/places.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

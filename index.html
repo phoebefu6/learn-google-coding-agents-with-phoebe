@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six hands-on sessions with Google Antigravity and Agents CLI. A coding agent changes an old system. You build the fence, the rules and the checks that decide what may stay.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Check Its Work: Ship with Antigravity and Agents CLI - learn with phoebe">
+<meta property="og:description" content="Six hands-on sessions with Google Antigravity and Agents CLI. A coding agent changes an old system. You build the fence, the rules and the checks that decide what may stay.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Check Its Work: Ship with Antigravity and Agents CLI - learn with phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<style>
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.14); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: #fff; padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Check Its Work: Ship with Antigravity and Agents CLI</div>
+    <h1>It says &quot;done&quot;. <span class="accent">Check its work.</span></h1>
+    <p class="sub">Six sessions with Google Antigravity and Agents CLI. A coding agent changes an old system that nobody fully understands. You build the fence, the rules and the checks that decide what may stay. Every lab ends with a script that checks your work.</p>
+    <div class="stats-row">
+      <div class="stat"><b>6</b><span>sessions</span></div>
+      <div class="stat"><b>45</b><span>minutes each</span></div>
+      <div class="stat"><b>1,000</b><span>orders replayed</span></div>
+      <div class="stat"><b>20</b><span>exam questions</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="build">
+    <div class="paths">
+      <h2>What you build</h2>
+      <p class="plede">Pellworth Parts, a constructed example, sells spare parts with an order system from long ago. Somewhere in it, one customer gets a different rounding. It looks like a mistake, so a coding agent tidies it away. The code is cleaner, nothing crashes, and every invoice to that customer is wrong by a few cents. You build what catches this before the customer does.</p>
+    </div>
+    <figure class="zoomable"><svg viewBox="0 0 1000 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your task goes to the coding agent, which session 1 tests. It works inside the fence of session 2 and reads the house rules of session 3. The changed code goes through the price replay of session 4, then through the hook and the second reviewer of session 5. Then you sign, or send it back. If it is not good enough, the agent does it again. In session 6 a new agent goes the same way.">
+<defs><filter id="homeSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="homeAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2A2112" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.homeH { font: 800 13px Inter, sans-serif; fill: #2A2112; } .homeS { font: 400 12px Inter, sans-serif; fill: #655636; } .homeG { font: 700 12px Inter, sans-serif; fill: #5E3F00; }</style>
+<g filter="url(#homeSk)" stroke="#2A2112" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="196" y="44" width="396" height="236" rx="14" stroke-dasharray="9 8"/><rect x="18" y="126" width="130" height="72" rx="10" fill="#FFFFFF"/><rect x="224" y="72" width="150" height="72" rx="10" fill="#EFF3FA"/><rect x="224" y="186" width="150" height="72" rx="10" fill="#EBD9B0"/><rect x="434" y="186" width="134" height="72" rx="10" fill="#FFFFFF"/><rect x="650" y="72" width="150" height="72" rx="10" fill="#EFF3FA"/><rect x="650" y="186" width="150" height="72" rx="10" fill="#EFF3FA"/><rect x="862" y="186" width="120" height="72" rx="10" fill="#EBD9B0"/><path d="M152 162 L180 162 L180 222 L218 222" marker-end="url(#homeAr)"/><path d="M299 148 L299 180" marker-end="url(#homeAr)"/><path d="M378 222 L428 222" marker-end="url(#homeAr)"/><path d="M572 222 L620 222 L620 108 L644 108" marker-end="url(#homeAr)"/><path d="M725 148 L725 180" marker-end="url(#homeAr)"/><path d="M804 222 L856 222" marker-end="url(#homeAr)"/><path d="M725 262 L725 304 L299 304 L299 264" marker-end="url(#homeAr)"/></g><text class="homeH" x="83" y="158" text-anchor="middle">Your task</text><text class="homeS" x="83" y="178" text-anchor="middle">one small change</text><text class="homeH" x="299" y="104" text-anchor="middle">House rules</text><text class="homeS" x="299" y="124" text-anchor="middle">session 3</text><text class="homeH" x="299" y="218" text-anchor="middle">Coding agent</text><text class="homeS" x="299" y="238" text-anchor="middle">session 1: a test</text><text class="homeH" x="501" y="218" text-anchor="middle">Changed code</text><text class="homeS" x="501" y="238" text-anchor="middle">looks finished</text><text class="homeH" x="725" y="104" text-anchor="middle">Price replay</text><text class="homeS" x="725" y="124" text-anchor="middle">session 4</text><text class="homeH" x="725" y="218" text-anchor="middle">Hook, reviewer</text><text class="homeS" x="725" y="238" text-anchor="middle">session 5</text><text class="homeH" x="922" y="218" text-anchor="middle">You sign</text><text class="homeS" x="922" y="238" text-anchor="middle">or send it back</text><text class="homeG" x="394" y="32" text-anchor="middle">session 2: the fence</text><text class="homeG" x="512" y="326" text-anchor="middle">not good enough: do it again</text><text class="homeG" x="908" y="112" text-anchor="middle">session 6: the same way</text><text class="homeG" x="908" y="130" text-anchor="middle">for a new agent</text></svg><figcaption>🔍 Click to zoom - the agent is fast. You build everything around it, one session at a time</figcaption></figure>
+  </section>
+
+  <section class="section" id="sessions">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions</h2>
+      <p class="plede">Take them in order. Each lab starts from the folder that you left in the one before.</p>
+    </div>
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-does-it-know-the-house.html" style="--diff:#FBBF24">
+        <span class="cicon">🏠</span>
+        <span class="cnum">Session 1 · building up</span>
+        <h3>Does it know the house?</h3>
+        <p>Let the agent explain an old system. Then ask 10 questions with known answers, and count how often it is sure and wrong.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span><span class="pill light">10 questions</span></span>
+      </a>
+      <a class="course-card" href="courses/02-how-far-may-it-go.html" style="--diff:#FB923C">
+        <span class="cicon">🚧</span>
+        <span class="cnum">Session 2 · challenging</span>
+        <h3>How far may it go?</h3>
+        <p>Give it loose permissions, then rules, then a fence. Put a fake secret in its way, and count what still gets out.</p>
+        <span class="meta"><span class="pill light">Permissions and sandbox</span></span>
+      </a>
+      <a class="course-card" href="courses/03-tell-it-once.html" style="--diff:#FB923C">
+        <span class="cicon">📋</span>
+        <span class="cnum">Session 3 · challenging</span>
+        <h3>Tell it once</h3>
+        <p>Write down your house rules, give it the same task with and without them, and count which ones it keeps.</p>
+        <span class="meta"><span class="pill light">Rules, skills, MCP</span></span>
+      </a>
+      <a class="course-card" href="courses/04-same-price-as-yesterday.html" style="--diff:#FB923C">
+        <span class="cicon">🧾</span>
+        <span class="cnum">Session 4 · challenging</span>
+        <h3>Same price as yesterday</h3>
+        <p>Save what the old price code does for 1,000 orders. Let the agent rewrite it, and prove that no cent has moved.</p>
+        <span class="meta"><span class="pill light">1,000 old orders</span></span>
+      </a>
+      <a class="course-card" href="courses/05-a-second-pair-of-eyes.html" style="--diff:#F87171">
+        <span class="cicon">👀</span>
+        <span class="cnum">Session 5 · hardest</span>
+        <h3>A second pair of eyes</h3>
+        <p>A hook does not let the agent finish while a check fails. A second agent reviews, and you sign.</p>
+        <span class="meta"><span class="pill light">Hooks and subagents</span></span>
+      </a>
+      <a class="course-card" href="courses/06-let-it-build-an-agent.html" style="--diff:#F87171">
+        <span class="cicon">🤖</span>
+        <span class="cnum">Session 6 · hardest</span>
+        <h3>Let it build an agent</h3>
+        <p>Approve the plan, set the pass marks before you see a result, and let only the code that passed go live.</p>
+        <span class="meta"><span class="pill light">Agents CLI</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="before">
+    <div class="paths" style="margin-top:0">
+      <h2>Before you start</h2>
+    </div>
+    <div class="callout win"><p><strong>Sessions 1 to 5 cost nothing extra.</strong> They use Antigravity, which is part of a Google AI plan. The free plan works too, but its weekly limit may be too small for one evening. Google AI Pro refills every five hours, and the setup switches paid extra credits off, so the worst case is waiting. Session 6 uses your own Google Cloud project and costs up to 2 US dollars at the prices of December 2026. A budget alert sends an email, but it does not stop the spending. The last step shuts the project down.</p></div>
+    <div class="callout tip"><p><strong>Never bring real code.</strong> On a personal account, what you type and what the agent reads goes to Google, and the terms ask you not to send confidential information. All labs use an invented system. For a customer's code or your employer's code, you need their business plan and their written yes.</p></div>
+    <div class="callout tip"><p><strong>What you need.</strong> A personal Google account and a browser. Everything runs in Cloud Shell, so there is nothing to install on your computer. For session 6 you also need a Google Cloud billing account and about 1.9 GB of free space in Cloud Shell.</p></div>
+    <div class="callout tip"><p><strong>What helps.</strong> Read a little Python, and know what a commit in Git is. You copy the commands, so you do not need to write any from memory. If you want to build the exam of session 6 by hand first, take <a href="https://phoebefu6.github.io/learn-google-agent-ops-with-phoebe/">Ship It or Block It</a>. If you want to attack an agent, take <a href="https://phoebefu6.github.io/learn-google-agent-security-with-phoebe/">Try to Break It</a>.</p></div>
+    <div class="callout tip"><p><strong>These tools change quickly.</strong> Commands, limits and prices are from 27 December 2026. Session 6 uses Agents CLI 1.19.0 for everybody. Check the current pages before you build something real.</p></div>
+  </section>
+
+  <section class="section" id="paths">
+    <div class="paths" style="margin-top:0">
+      <h2>Choose your path</h2>
+      <p class="plede">The labs build on each other. If you only want to read, start anywhere.</p>
+      <div class="path"><b>🛠️ Do every lab</b><a class="pstep" href="courses/01-does-it-know-the-house.html">1</a><span class="parr">→</span><a class="pstep" href="courses/02-how-far-may-it-go.html">2</a><span class="parr">→</span><a class="pstep" href="courses/03-tell-it-once.html">3</a><span class="parr">→</span><a class="pstep" href="courses/04-same-price-as-yesterday.html">4</a><span class="parr">→</span><a class="pstep" href="courses/05-a-second-pair-of-eyes.html">5</a><span class="parr">→</span><a class="pstep" href="courses/06-let-it-build-an-agent.html">6</a></div>
+      <div class="path"><b>📖 Keep it in its place</b><a class="pstep" href="courses/01-does-it-know-the-house.html">1</a><span class="parr">→</span><a class="pstep" href="courses/02-how-far-may-it-go.html">2</a><span class="parr">→</span><a class="pstep" href="courses/03-tell-it-once.html">3</a></div>
+      <div class="path"><b>📖 Prove that it is right</b><a class="pstep" href="courses/01-does-it-know-the-house.html">1</a><span class="parr">→</span><a class="pstep" href="courses/04-same-price-as-yesterday.html">4</a><span class="parr">→</span><a class="pstep" href="courses/05-a-second-pair-of-eyes.html">5</a><span class="parr">→</span><a class="pstep" href="courses/06-let-it-build-an-agent.html">6</a></div>
+    </div>
+  </section>
+
+  <section class="section mm-section" id="map">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">The whole course at a glance. Hover over a session to see its ideas, and click any box to go there.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-google-coding-agents-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {"title": "Check\nIts Work", "centerColor": "#5E3F00", "sessions": [{"label": "Know the\nhouse?", "href": "courses/01-does-it-know-the-house.html", "color": "#FBBF24", "concepts": [{"label": "What does it do all day?", "href": "courses/01-does-it-know-the-house.html#part-1"}, {"label": "Where does the code go?", "href": "courses/01-does-it-know-the-house.html#part-2"}, {"label": "Do you believe the map?", "href": "courses/01-does-it-know-the-house.html#part-3"}]}, {"label": "How far\nmay it go?", "href": "courses/02-how-far-may-it-go.html", "color": "#FB923C", "concepts": [{"label": "Why rules leak", "href": "courses/02-how-far-may-it-go.html#part-1"}, {"label": "What a fence stops", "href": "courses/02-how-far-may-it-go.html#part-2"}, {"label": "Which locks you need", "href": "courses/02-how-far-may-it-go.html#part-3"}]}, {"label": "Tell it\nonce", "href": "courses/03-tell-it-once.html", "color": "#FB923C", "concepts": [{"label": "Where to write it down", "href": "courses/03-tell-it-once.html#part-1"}, {"label": "Where does it belong?", "href": "courses/03-tell-it-once.html#part-2"}, {"label": "Does it listen?", "href": "courses/03-tell-it-once.html#part-3"}]}, {"label": "Same\nprice", "href": "courses/04-same-price-as-yesterday.html", "color": "#FB923C", "concepts": [{"label": "Test what nobody knows", "href": "courses/04-same-price-as-yesterday.html#part-1"}, {"label": "How many are enough?", "href": "courses/04-same-price-as-yesterday.html#part-2"}, {"label": "Where mistakes hide", "href": "courses/04-same-price-as-yesterday.html#part-3"}]}, {"label": "Second\neyes", "href": "courses/05-a-second-pair-of-eyes.html", "color": "#F87171", "concepts": [{"label": "When is it finished?", "href": "courses/05-a-second-pair-of-eyes.html#part-1"}, {"label": "Why a second agent?", "href": "courses/05-a-second-pair-of-eyes.html#part-2"}, {"label": "What do you read first?", "href": "courses/05-a-second-pair-of-eyes.html#part-3"}]}, {"label": "Build an\nagent", "href": "courses/06-let-it-build-an-agent.html", "color": "#F87171", "concepts": [{"label": "What Agents CLI adds", "href": "courses/06-let-it-build-an-agent.html#part-1"}, {"label": "Who may see the exam?", "href": "courses/06-let-it-build-an-agent.html#part-2"}, {"label": "When is it good enough?", "href": "courses/06-let-it-build-an-agent.html#part-3"}]}]};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

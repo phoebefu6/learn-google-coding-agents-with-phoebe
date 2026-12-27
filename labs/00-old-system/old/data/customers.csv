@@ -1,0 +1,121 @@
+code,name,city,country,zone,grp,credit,last_order,blocked
+C-0100,Delta Glass,Hai Phong,VN,3,A,10000,2026-11-20,0
+C-0104,Summit Farms,Surabaya,ID,4,A,10000,2026-12-04,0
+C-0106,North Glass,Singapore,SG,1,B,2000,2026-10-24,0
+C-0110,Harbour Dairy,Singapore,SG,1,B,2000,2026-11-16,0
+C-0112,Bright Plastics,Singapore,SG,1,C,2000,2026-12-04,0
+C-0116,Prime Trading,Ipoh,MY,2,B,5000,2026-11-30,0
+C-0118,Coral Mills,Ipoh,MY,2,B,5000,2026-10-05,0
+C-0122,Green Trading,Singapore,SG,1,D,5000,2026-10-31,0
+C-0124,East Trading,Ipoh,MY,2,C,20000,2026-10-12,0
+C-0128,Jade Steel,Penang,MY,2,B,5000,2026-12-07,0
+C-0130,Pacific Rubber,Singapore,SG,1,B,2000,2026-11-02,0
+C-0134,North Farms,Johor Bahru,MY,2,D,10000,2026-11-09,0
+C-0136,West Foods,Singapore,SG,1,C,5000,2026-12-03,0
+C-0140,East Farms,Singapore,SG,1,C,5000,2026-12-01,0
+C-0142,Union Textiles,Bangkok,TH,3,A,10000,2026-11-03,0
+C-0146,Green Dairy,Penang,MY,2,C,10000,2026-12-09,0
+C-0148,Bright Bakery,Singapore,SG,1,C,20000,2026-11-27,0
+C-0152,West Plastics,Singapore,SG,1,C,2000,2026-10-15,1
+C-0154,Coral Marine,Singapore,SG,1,B,5000,2026-12-08,0
+C-0158,Harbour Packaging,Singapore,SG,1,A,5000,2026-11-02,0
+C-0160,Union Mills,Johor Bahru,MY,2,A,5000,2026-11-27,0
+C-0164,Jade Printing,Singapore,SG,1,D,2000,2026-10-07,0
+C-0166,West Mills,Batam,ID,2,C,10000,2026-11-28,0
+C-0170,Orchid Packaging,Ipoh,MY,2,D,10000,2026-09-16,0
+C-0172,Green Steel,Bangkok,TH,3,A,5000,2026-12-07,0
+C-0176,Bright Marine,Bangkok,TH,3,C,10000,2026-08-13,0
+C-0178,North Rubber,Penang,MY,2,D,10000,2026-11-30,0
+C-0182,Silver Marine,Da Nang,VN,3,A,20000,2026-12-02,0
+C-0184,Lotus Mills,Rayong,TH,3,A,20000,2026-12-09,0
+C-0188,North Bakery,Singapore,SG,1,B,10000,2026-12-03,0
+C-0190,Golden Dairy,Singapore,SG,1,C,2000,2026-11-09,0
+C-0194,East Steel,Singapore,SG,1,C,10000,2026-11-02,0
+C-0196,West Bakery,Surabaya,ID,4,B,5000,2026-10-28,0
+C-0200,Green Plastics,Singapore,SG,1,A,5000,2026-12-05,0
+C-0202,Golden Plastics,Ipoh,MY,2,C,2000,2026-11-06,0
+C-0206,North Trading,Bangkok,TH,3,C,5000,2026-11-30,0
+C-0208,Silver Farms,Bangkok,TH,3,A,5000,2026-10-09,0
+C-0212,South Dairy,Singapore,SG,1,A,2000,2026-12-07,0
+C-0214,Prime Farms,Johor Bahru,MY,2,C,5000,2026-08-26,0
+C-0218,North Steel,Singapore,SG,1,B,5000,2026-11-05,0
+C-0220,Harbour Bakery,Singapore,SG,1,C,10000,2026-11-25,0
+C-0224,Green Timber,Rayong,TH,3,D,2000,2026-10-31,0
+C-0226,Delta Packaging,Surabaya,ID,4,C,20000,2026-11-17,0
+C-0230,Pacific Textiles,Singapore,SG,1,C,10000,2026-11-25,0
+C-0232,South Foods,Bangkok,TH,3,C,10000,2026-11-25,0
+C-0236,South Farms,Penang,MY,2,B,5000,2026-10-26,0
+C-0238,South Rubber,Singapore,SG,1,B,5000,2026-12-09,0
+C-0242,Union Dairy,Singapore,SG,1,B,5000,2026-11-23,0
+C-0244,Delta Textiles,Singapore,SG,1,C,2000,2026-09-25,0
+C-0248,River Marine,Singapore,SG,1,C,10000,2026-10-20,0
+C-0250,Ocean Plastics,Singapore,SG,1,C,20000,2026-11-19,0
+C-0254,North Printing,Bangkok,TH,3,A,10000,2026-11-27,0
+C-0256,Summit Bakery,Singapore,SG,1,C,2000,2026-11-02,0
+C-0260,Delta Mills,Singapore,SG,1,C,2000,2026-11-07,0
+C-0262,Pacific Timber,Singapore,SG,1,C,5000,2026-12-10,0
+C-0266,Green Textiles,Bangkok,TH,3,D,5000,2026-10-30,0
+C-0268,Bright Steel,Penang,MY,2,D,2000,2026-11-13,0
+C-0272,River Timber,Singapore,SG,1,C,20000,2026-07-17,0
+C-0274,South Bakery,Singapore,SG,1,B,5000,2026-12-07,0
+C-0278,Prime Mills,Singapore,SG,1,C,2000,2026-12-03,0
+C-0280,Pacific Trading,Singapore,SG,1,C,5000,2026-11-09,0
+C-0284,West Dairy,Singapore,SG,1,D,5000,2026-11-04,0
+C-0286,West Steel,Batam,ID,2,D,5000,2026-10-09,0
+C-0290,Bright Rubber,Da Nang,VN,3,C,2000,2026-11-20,0
+C-0292,Bright Printing,Singapore,SG,1,B,10000,2026-11-12,0
+C-0296,Summit Timber,Manila,PH,3,C,20000,2026-12-02,0
+C-0298,Union Marine,Singapore,SG,1,C,5000,2026-11-03,0
+C-0302,Green Rubber,Ipoh,MY,2,C,10000,2026-08-08,0
+C-0304,Silver Packaging,Singapore,SG,1,A,5000,2026-12-01,0
+C-0308,Harbour Foods,Penang,MY,2,D,5000,2026-08-25,0
+C-0310,Jade Plastics,Johor Bahru,MY,2,B,2000,2026-12-08,0
+C-0314,Silver Rubber,Cebu,PH,4,A,5000,2026-11-26,0
+C-0316,Orchid Farms,Singapore,SG,1,A,5000,2026-10-19,0
+C-0320,North Packaging,Johor Bahru,MY,2,B,5000,2026-12-08,0
+C-0322,Union Farms,Ipoh,MY,2,C,5000,2026-11-09,0
+C-0326,Orchid Bakery,Singapore,SG,1,D,5000,2026-10-12,0
+C-0328,North Plastics,Da Nang,VN,3,C,5000,2026-11-28,0
+C-0332,River Bakery,Penang,MY,2,D,5000,2026-08-25,0
+C-0334,Bright Timber,Hai Phong,VN,3,C,20000,2026-11-21,0
+C-0338,Harbour Glass,Johor Bahru,MY,2,C,10000,2026-11-23,0
+C-0340,Prime Rubber,Rayong,TH,3,C,5000,2026-10-27,0
+C-0344,Prime Plastics,Singapore,SG,1,C,20000,2026-11-19,0
+C-0346,Bright Textiles,Hai Phong,VN,3,C,5000,2026-10-22,0
+C-0350,Jade Textiles,Johor Bahru,MY,2,C,10000,2026-11-23,0
+C-0352,Jade Farms,Singapore,SG,1,B,20000,2026-10-21,0
+C-0356,North Mills,Singapore,SG,1,B,2000,2026-12-07,0
+C-0358,South Steel,Cebu,PH,4,C,2000,2026-07-30,0
+C-0362,South Textiles,Singapore,SG,1,A,5000,2026-12-05,0
+C-0364,Harbour Farms,Cebu,PH,4,D,20000,2026-11-17,1
+C-0368,Pacific Printing,Singapore,SG,1,B,2000,2026-11-23,0
+C-0370,West Packaging,Johor Bahru,MY,2,D,2000,2026-11-17,0
+C-0374,River Glass,Cebu,PH,4,A,20000,2026-12-05,0
+C-0376,River Steel,Bangkok,TH,3,B,5000,2026-12-05,0
+C-0380,Ocean Steel,Singapore,SG,1,C,20000,2026-11-11,0
+C-0382,South Trading,Bangkok,TH,3,D,20000,2026-07-04,0
+C-0386,Silver Printing,Singapore,SG,1,C,5000,2026-11-12,0
+C-0388,Delta Trading,Singapore,SG,1,A,5000,2026-11-11,0
+C-0392,East Printing,Singapore,SG,1,C,5000,2026-11-28,0
+C-0394,Prime Dairy,Da Nang,VN,3,C,20000,2026-10-29,0
+C-0398,Coral Steel,Singapore,SG,1,C,5000,2026-11-18,0
+C-0400,North Foods,Johor Bahru,MY,2,C,10000,2026-10-12,0
+C-0404,Ocean Foods,Singapore,SG,1,C,5000,2026-08-17,0
+C-0406,Summit Plastics,Singapore,SG,1,A,5000,2026-12-10,0
+C-0410,Coral Timber,Penang,MY,2,C,2000,2026-10-26,0
+C-0412,Green Mills,Cebu,PH,4,B,5000,2026-11-16,0
+C-0417,Northpier Dairy,Johor Bahru,MY,2,A,20000,2026-12-09,0
+C-0418,Harbour Printing,Penang,MY,2,C,5000,2026-10-29,0
+C-0422,Pacific Steel,Hai Phong,VN,3,C,5000,2026-04-15,0
+C-0424,Jade Trading,Singapore,SG,1,C,20000,2026-12-07,0
+C-0428,West Farms,Johor Bahru,MY,2,C,5000,2026-11-03,0
+C-0430,Jade Marine,Singapore,SG,1,D,5000,2026-09-23,0
+C-0434,West Glass,Singapore,SG,1,C,5000,2026-06-30,0
+C-0436,Bright Trading,Manila,PH,3,B,5000,2026-11-30,0
+C-0440,Golden Bakery,Singapore,SG,1,B,5000,2026-12-10,0
+C-0442,Prime Printing,Singapore,SG,1,C,5000,2026-09-18,0
+C-0446,Summit Packaging,Singapore,SG,1,C,5000,2026-11-07,0
+C-0448,River Textiles,Singapore,SG,1,C,5000,2026-11-12,0
+C-0452,Orchid Foods,Batam,ID,2,A,20000,2026-11-19,0
+C-0454,Bright Mills,Rayong,TH,3,B,2000,2026-12-07,0
+C-0458,North Marine,Singapore,SG,1,C,20000,2026-11-23,0

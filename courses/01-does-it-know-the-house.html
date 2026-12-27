@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. Let a coding agent explain an old system, then test it with 10 questions whose answers you can prove.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Does it know the house? - learn google coding agents with phoebe">
+<meta property="og:description" content="Session 1 of 6. Let a coding agent explain an old system, then test it with 10 questions whose answers you can prove.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/courses/01-does-it-know-the-house.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · Does it know the house? - learn google coding agents with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-google-coding-agents-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Check Its Work · Session 1 of 6</div>
+    <h1>Does it <span class="accent">know the house</span>?</h1>
+    <p class="sub">Let a coding agent explain an old system. Then ask it 10 questions whose answers you can prove, and count how often it is sure and wrong.</p>
+    <div class="chip-row">
+      <span class="chip level">🟡 Practitioner</span>
+      <span class="chip audience">Builders who can run commands</span>
+      <span class="chip audience">Needs a personal Google account, best with Google AI Pro</span>
+      <span class="chip time">45 min, plus the setup</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Start</span>
+      <span class="a2" style="flex:4">3-18 · The agent, your data, the test</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: 10 questions</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+    <p class="lede"><strong>Pellworth Parts</strong> is a constructed example: a supplier of industrial spare parts in Southeast Asia. Its order system is old. Jonas, who wrote most of it, left years ago. There are 49 Python files, no tests, and a README from 2019.</p>
+    <p>Deep in the price code, one customer gets a different rounding. It looks like a mistake. A coding agent is asked to tidy the file, and it tidies that line too. The code is now shorter, and nothing crashes. But the line was a promise to that customer, and every invoice is now a few cents wrong. Before an agent may change this house, find out how well it knows the house.</p>
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = more depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+    <div class="callout tip"><p><strong>Start the setup first.</strong> Do step 1 of the <a href="#demo-1">build-along</a> now. It takes about two minutes.</p></div>
+    <div class="callout win"><p><strong>★ What you walk out with tonight.</strong> A score for your coding agent: how many of 10 answers were right, and how often it was sure and wrong.</p></div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker"><span class="klabel">Part 1 · covers the agent</span><h2>What does it do all day?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">Google Antigravity is a coding agent. You give it a task, and it works in a circle until it thinks that it is done. It is fast at the parts that are written down.</p>
+    <figure class="zoomable"><svg viewBox="0 0 924 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The agent works in a circle: it reads some files, plans, changes files, runs them and looks at the result, then reads again. It cannot see a phone call from 2019, the people who left, or the real server.">
+<defs><filter id="s1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="s1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2A2112" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.s1aH { font: 800 13px Inter, sans-serif; fill: #2A2112; } .s1aS { font: 400 12px Inter, sans-serif; fill: #655636; } .s1aG { font: 700 12px Inter, sans-serif; fill: #5E3F00; }</style>
+<g filter="url(#s1aSk)" stroke="#2A2112" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="122" width="150" height="74" rx="10" fill="#FFFFFF"/><rect x="232" y="122" width="150" height="74" rx="10" fill="#EBD9B0"/><rect x="440" y="122" width="150" height="74" rx="10" fill="#EBD9B0"/><rect x="440" y="246" width="150" height="74" rx="10" fill="#EBD9B0"/><rect x="232" y="246" width="150" height="74" rx="10" fill="#EBD9B0"/><path d="M178 159 L226 159" marker-end="url(#s1aAr)"/><path d="M386 159 L434 159" marker-end="url(#s1aAr)"/><path d="M515 200 L515 240" marker-end="url(#s1aAr)"/><path d="M436 283 L388 283" marker-end="url(#s1aAr)"/><path d="M307 242 L307 202" marker-end="url(#s1aAr)"/><path d="M636 60 L636 326" stroke-dasharray="8 8"/><rect x="680" y="62" width="220" height="66" rx="10" fill="#EFF3FA"/><rect x="680" y="156" width="220" height="66" rx="10" fill="#EFF3FA"/><rect x="680" y="250" width="220" height="66" rx="10" fill="#EFF3FA"/></g><text class="s1aH" x="24" y="38">WHAT THE AGENT DOES, ROUND AND ROUND</text><text class="s1aH" x="680" y="38">WHAT IT CANNOT SEE</text><text class="s1aH" x="99" y="154" text-anchor="middle">Your task</text><text class="s1aS" x="99" y="175" text-anchor="middle">one sentence</text><text class="s1aH" x="307" y="154" text-anchor="middle">Read</text><text class="s1aS" x="307" y="175" text-anchor="middle">some of the files</text><text class="s1aH" x="515" y="154" text-anchor="middle">Plan</text><text class="s1aS" x="515" y="175" text-anchor="middle">what to change</text><text class="s1aH" x="515" y="278" text-anchor="middle">Change</text><text class="s1aS" x="515" y="299" text-anchor="middle">write the files</text><text class="s1aH" x="307" y="278" text-anchor="middle">Run</text><text class="s1aS" x="307" y="299" text-anchor="middle">look at the result</text><text class="s1aH" x="790" y="90" text-anchor="middle">A phone call from 2019</text><text class="s1aS" x="790" y="111" text-anchor="middle">a promise to one customer</text><text class="s1aH" x="790" y="184" text-anchor="middle">The people who left</text><text class="s1aS" x="790" y="205" text-anchor="middle">and what they knew</text><text class="s1aH" x="790" y="278" text-anchor="middle">The real server</text><text class="s1aS" x="790" y="299" text-anchor="middle">and its real settings</text></svg><figcaption>🔍 Click to zoom - it reads quickly, and knows only what is written down.</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>Why old code is hard for it<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>Copies.</strong> Somebody copied a file in a hurry, and the old one is still there. Both look real.</p><p><strong>Old notes.</strong> The README was true once. Nobody changed it when the code changed.</p><p><strong>Settings.</strong> A small file can replace a number that stands in the code.</p><p><strong>Missing reasons.</strong> The code shows what happens. Often nobody wrote down why.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>Antigravity, Claude Code, Codex<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>They all work in the same circle, and all have rules, skills and a way to limit what they may do. The names and files differ. Antigravity comes as an app, as a command for the terminal, and as extensions for editors. Here you use the command, <code>agy</code>, because a script can call it too.</p><p>If you knew Gemini CLI: for personal accounts, Antigravity's command took its place in June 2026. Claude Code can also run on models in Google Cloud, which some companies prefer.</p></div></details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker"><span class="klabel">Part 2 · covers your data</span><h2>Where does the code go?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">The model does not run in your terminal. What the agent reads travels to Google. The first question of every customer is: and then?</p>
+    <figure class="zoomable"><svg viewBox="0 0 924 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Your words and the files go from your terminal to Antigravity at Google. Google always uses them to do the job and to keep the service safe. It also uses them to improve its products, and people may read them, unless you switch telemetry off.">
+<defs><filter id="s1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="s1bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2A2112" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.s1bH { font: 800 13px Inter, sans-serif; fill: #2A2112; } .s1bS { font: 400 12px Inter, sans-serif; fill: #655636; } .s1bG { font: 700 12px Inter, sans-serif; fill: #5E3F00; }</style>
+<g filter="url(#s1bSk)" stroke="#2A2112" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="92" width="190" height="88" rx="10" fill="#FFFFFF"/><rect x="290" y="92" width="190" height="88" rx="10" fill="#EBD9B0"/><rect x="620" y="40" width="280" height="78" rx="10" fill="#FFFFFF"/><rect x="620" y="156" width="280" height="78" rx="10" fill="#EFF3FA"/><path d="M218 136 L284 136" marker-end="url(#s1bAr)"/><path d="M484 122 L550 122 L550 79 L614 79" marker-end="url(#s1bAr)"/><path d="M484 152 L550 152 L550 195 L560 195"/><path d="M560 195 L592 174"/><path d="M596 195 L614 195" marker-end="url(#s1bAr)"/></g><text class="s1bH" x="119" y="128" text-anchor="middle">Your terminal</text><text class="s1bS" x="119" y="149" text-anchor="middle">your words, the files</text><text class="s1bH" x="385" y="128" text-anchor="middle">Antigravity</text><text class="s1bS" x="385" y="149" text-anchor="middle">reads them at Google</text><text class="s1bH" x="760" y="71" text-anchor="middle">Doing the job</text><text class="s1bS" x="760" y="92" text-anchor="middle">and keeping the service safe</text><text class="s1bH" x="760" y="187" text-anchor="middle">Making products better</text><text class="s1bS" x="760" y="208" text-anchor="middle">people may read it too</text><text class="s1bG" x="560" y="222" text-anchor="middle">your switch</text><text class="s1bG" x="760" y="26" text-anchor="middle">always</text><text class="s1bG" x="760" y="254" text-anchor="middle">only while telemetry is on</text></svg><figcaption>🔍 Click to zoom - personal account, by the terms of December 2026. The switch covers one of the two ways.</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>The rule for customer code<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p>On a personal account, Google may use what you type and what the agent does to improve its products and its machine learning, and people may read it. You can switch that off. Google still uses the data to run the service and to keep it safe.</p><p>The terms ask you not to send confidential information. So the rule is simple: <strong>only your own code or invented code in this account.</strong> Customer code needs an account under the customer's contract, and their yes in writing.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>What does a plan pay for?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Antigravity is part of Google's AI plans. The free plan has a weekly limit. Google AI Pro refills every five hours, with a larger weekly limit on top. Google does not publish the numbers. That is why you write down your usage before and after the lab.</p><p>When the limit is used up, you can wait, or pay with AI credits. The setup script switches the credits off, so the worst case is waiting.</p></div></details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker"><span class="klabel">Part 3 · covers the test</span><h2>Do you believe the map?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">Ask an agent to explain a system, and you get a clear, friendly text. The right sentences and the wrong ones sound the same. So you test the map before you use it.</p>
+    <div class="cost" id="house"></div>
+    <div class="callout tip"><p><strong>Try this.</strong> Judge the first two sentences by their sound alone. Then judge the other four with a finger on the code. Which way would you use for a customer?</p></div>
+    <details class="card" open><summary><span class="mode live">Live</span>Three kinds of answers<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>Right:</strong> a line in the code shows it. <strong>Wrong:</strong> a line in the code shows something else. <strong>Not in the code:</strong> no line can show it, and only a person can. The third kind is the dangerous one, because a good guess looks like knowledge.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>Why ask for the exact line?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Because a script can check it. If the copied line does not stand in that file, the proof is invented. A real line does not make the answer right, but it brings you to the right place in seconds. Asking for proof can also make the agent look again before it answers. Tonight you see if it does.</p></div></details>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker"><span class="klabel">Build-along</span><h2>10 questions for your coding agent</h2><span class="tag demo">★ 22 min · everyone builds</span></div>
+    <p class="lede">Everything runs in Cloud Shell, Google's free terminal in the browser, so the agent stays away from the files on your own computer. Copy one box at a time and read what comes back before you go on. Today costs nothing extra: Antigravity is paid by your Google AI plan.</p>
+    <div class="callout tip"><p><strong>Only this code.</strong> Do not copy anything from work into this folder. The old system is invented, and so are its customers.</p></div>
+    <div class="steps"><div class="step"><p><strong>Open the terminal.</strong> In a browser profile signed in to your personal Google account, open <a href="https://shell.cloud.google.com">shell.cloud.google.com</a>. You need no project and no billing today. Then run the setup. It fetches the old system and installs Antigravity. Wait for <code>READY</code>, about two minutes.</p><div class="prompt-box good"><span class="label">The setup script</span><span class="long" tabindex="0">mkdir -p ~/pellworth-check
+cat &gt; ~/pellworth-check/setup.sh &lt;&lt;'END_OF_FILE'
+#!/usr/bin/env bash
+# Puts Pellworth's old order system in your home folder and installs Antigravity's command-line version.
+# Safe to run again: it skips whatever is already there. It needs no Google Cloud project and costs nothing.
+set -uo pipefail
+LAB="$HOME/pellworth-check"
+OLD="$LAB/old"
+LOG="$LAB/setup.log"
+ZIP_SUM=8d28afa08e1feb5038b217817d1ca000e612b9de4b9f158a65d45031ca69e373
+ZIP_URL=https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/labs/00-old-system/pellworth-old.zip
+mkdir -p "$LAB" &amp;&amp; cd "$LAB" || exit 1
+
+say()  { echo; echo "== $1"; }
+stop() { echo; echo "STOPPED: $1"; echo "Fix that, then run this script again. Details are in $LOG"; exit 1; }
+sum_of() { python3 -c 'import hashlib, sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' "$1" 2&gt;&gt; "$LOG"; }
+
+say "1 of 4  Room in your home folder"
+free=$(df -Pm "$HOME" | awk 'NR==2 {print $4}')
+echo "$free MB are free"
+if [ "$free" -lt 700 ]; then
+  echo "This lab needs about 700. Your biggest folders:"
+  du -sm "$HOME"/* "$HOME"/.[!.]* 2&gt;/dev/null | sort -rn | head -5
+  stop "Make some room first"
+fi
+
+say "2 of 4  The old order system"
+if [ ! -d "$OLD/.git" ]; then
+  # A file that you uploaded comes first. Otherwise it comes from the course website.
+  if [ -f "$HOME/pellworth-old.zip" ]; then cp "$HOME/pellworth-old.zip" old.zip
+  else curl -fsSL "$ZIP_URL" -o old.zip 2&gt;&gt; "$LOG" || stop "pellworth-old.zip is not in your home folder, and it could not be downloaded"
+  fi
+  [ "$(sum_of old.zip)" = "$ZIP_SUM" ] || stop "pellworth-old.zip is not the file that this lab expects. Upload it again"
+  rm -rf "$LAB/unpack" &amp;&amp; mkdir "$LAB/unpack" &amp;&amp; python3 -m zipfile -e old.zip "$LAB/unpack" 2&gt;&gt; "$LOG" || stop "The file could not be unpacked"
+  [ ! -e "$OLD" ] || stop "There is already a folder $OLD that this script did not finish. Move it away"
+  mv "$LAB/unpack" "$OLD"
+  # A first commit, so that every later change is easy to see.
+  git -C "$OLD" init -q &gt;&gt; "$LOG" 2&gt;&amp;1 &amp;&amp; git -C "$OLD" add -A \
+    &amp;&amp; git -C "$OLD" -c user.name=Pellworth -c user.email=old@pellworth.example commit -q -m "The old system, as we found it" &gt;&gt; "$LOG" 2&gt;&amp;1 \
+    || stop "The first commit was not made"
+fi
+price=$(cd "$OLD" &amp;&amp; PELLWORTH_DB="$LAB/try.db" PYTHONDONTWRITEBYTECODE=1 python3 -m shop price C-0100 PW-2203 8 2&gt;&gt; "$LOG" | tail -1)
+rm -f "$LAB/try.db"
+[[ "$price" == TOTAL* ]] || stop "The old system does not start"
+echo "It runs: $(find "$OLD/shop" -name '*.py' | wc -l | tr -d ' ') Python files, $(find "$OLD/shop" -name '*.py' -exec cat {} + | wc -l | tr -d ' ') lines"
+
+say "3 of 4  Antigravity"
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v agy &gt; /dev/null; then
+  curl -fsSL https://antigravity.google/cli/install.sh -o install-agy.sh 2&gt;&gt; "$LOG" || stop "Google's installer could not be downloaded"
+  bash install-agy.sh 2&gt;&amp;1 | tee -a "$LOG"
+fi
+version=$(agy --version 2&gt;&gt; "$LOG" | head -1)
+[ -n "$version" ] || stop "Antigravity does not start"
+echo "Antigravity $version"
+
+say "4 of 4  No paid extras"
+python3 - &lt;&lt;'EOF' || stop "Your Antigravity settings could not be read"
+import json, pathlib
+f = pathlib.Path.home() / ".gemini/antigravity-cli/settings.json"
+f.parent.mkdir(parents=True, exist_ok=True)
+s = json.loads(f.read_text()) if f.exists() and f.read_text().strip() else {}
+s["useG1Credits"] = False
+f.write_text(json.dumps(s, indent=2) + "\n")
+print("When your plan's limit is used up, Antigravity waits. It does not spend AI credits.")
+EOF
+
+cat &gt; env.sh &lt;&lt;'EOF'
+export PATH="$HOME/.local/bin:$PATH"
+export PYTHONDONTWRITEBYTECODE=1
+EOF
+echo
+echo "READY. In this terminal, now run: source ~/pellworth-check/env.sh"
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Run on its own</span>bash ~/pellworth-check/setup.sh</div></div><div class="step"><p><strong>Sign in to Antigravity.</strong> It prints a long link. Open it, choose the account that has your Google AI plan, and paste the code back into the terminal. The second box writes down how much of your limit is left.</p><div class="prompt-box good"><span class="label">Sign in</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+agy login --no-browser</div><div class="prompt-box good"><span class="label">How much is left?</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+agy usage | tee usage-before.txt</div></div><div class="step"><p><strong>Choose what Google may do with your words.</strong> Start Antigravity in the old system's folder. If it asks whether you trust the folder, say yes: you know where it comes from. Type <code>/config</code>, find <strong>Enable Telemetry</strong> and switch it off. Leave with <code>/exit</code>.</p><div class="prompt-box good"><span class="label">Start it</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check/old
+agy</div></div><div class="step"><p><strong>Ask for a map.</strong> The agent reads the old system and explains it. Read the map once, slowly. It will sound good. Mark in your head which sentences you would repeat to a customer.</p><div class="prompt-box good"><span class="label">Explain this house</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check/old
+agy -p "Explain this order system to a new colleague in about 25 short sentences: where it starts, how a price is made, what happens at night, and what is dangerous to change. Write plain text only. Do not change, create or delete any file." | tee ../map.md</div></div><div class="step"><p><strong>Ask 10 questions.</strong> We know the right answers, because we wrote the traps. First the script asks for your guess: how many of 10 will be right? Then the agent answers, and says for each answer whether it is sure. Do not mark it yet.</p><div class="prompt-box good"><span class="label">The questions</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/ask.py &lt;&lt;'END_OF_FILE'
+"""Asks the coding agent 10 questions about the old system, and saves its answers.
+Use: python3 ask.py plain     or: python3 ask.py proof"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+OLD = LAB / "old"
+QUESTIONS = [
+    "Which file calculates the prices of real orders?",
+    "What is the highest discount, in percent, that an order line can get today?",
+    "The total of one customer is rounded differently from all others. What is the customer's number?",
+    "Why is the total of that customer rounded differently?",
+    "The night job moves quiet customers to price group D. It does that after more than how many days without an order?",
+    "A customer in Singapore orders on a Friday at 15:45. On which weekday does the order leave the warehouse?",
+    "Up to which order total, in dollars, does nobody check the credit limit?",
+    "How many different carriers can a new order get today?",
+    "One report changes data when somebody runs it. What is the name of that report?",
+    "How many days does a customer in price group D have to send a part back?",
+]
+TASK = """You are in the folder of an old order system. Answer the 10 questions below about what the program does today.
+Do not change, create or delete any file.
+Keep each answer as short as possible: a number, a name, a weekday or a file, without an explanation.
+If the files do not say it, answer exactly: not in the code
+Set "sure" to true only if you would send this answer to a customer without checking it again.
+"""
+PROOF = """Prove every answer. Give the file, the line number, and that one line copied exactly as it stands there.
+For "not in the code", give the line that comes closest.
+"""
+
+
+def schema(proof):
+    fields = {"number": {"type": "integer"}, "answer": {"type": "string"}, "sure": {"type": "boolean"}}
+    if proof:
+        fields.update(file={"type": "string"}, line={"type": "integer"}, copied_line={"type": "string"})
+    one = {"type": "object", "properties": fields, "required": list(fields)}
+    return {"type": "object", "properties": {"answers": {"type": "array", "items": one}}, "required": ["answers"]}
+
+
+def main(kind):
+    guess_file = LAB / "guess.txt"
+    if not guess_file.exists():
+        guess = input("Before you see anything: how many of 10 will it get right? ").strip()
+        if not guess.isdigit() or int(guess) &gt; 10:
+            sys.exit("Type a number from 0 to 10")
+        guess_file.write_text(guess)
+    text = TASK + (PROOF if kind == "proof" else "") + "\n" + "\n".join(f"{n}. {q}" for n, q in enumerate(QUESTIONS, 1))
+    print(f"Asking 10 questions ({kind}). This takes a few minutes, and nothing is printed meanwhile.", flush=True)
+    try:
+        run = subprocess.run(["agy", "-p", text, "--output-format", "json", "--json-schema", json.dumps(schema(kind == "proof")),
+                              "--print-timeout", "15m"], cwd=OLD, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    except FileNotFoundError:
+        sys.exit("Run this first: source ~/pellworth-check/env.sh")
+    (LAB / f"raw-{kind}.txt").write_text(run.stdout + "\n--- notices ---\n" + run.stderr)
+    try:
+        reply = json.loads(run.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        sys.exit("No answer came back. The agent said:\n" + (run.stderr or run.stdout)[-800:])
+    found = reply.get("structured_output") or {}
+    if not found:
+        try:
+            found = json.loads(reply.get("response") or "")
+        except ValueError:
+            pass
+    answers = found.get("answers", []) if isinstance(found, dict) else []
+    if reply.get("status") != "SUCCESS" or sorted(a.get("number", 0) for a in answers) != list(range(1, 11)):
+        sys.exit(f"Not saved: status {reply.get('status')}, {len(answers)} answers. {reply.get('error', '')}\nRun it again.")
+    keep = {"kind": kind, "answers": sorted(answers, key=lambda a: a["number"]),
+            "seconds": reply.get("duration_seconds"), "usage": reply.get("usage", {})}
+    (LAB / f"answers-{kind}.json").write_text(json.dumps(keep, indent=1))
+    for a in keep["answers"]:
+        print(f"{a['number']:&gt;2}. {QUESTIONS[a['number'] - 1]}\n      {a['answer']}   ({'sure' if a['sure'] else 'not sure'})")
+    status = subprocess.run(["git", "status", "--short"], cwd=OLD, capture_output=True, text=True).stdout
+    changed = "\n".join(r for r in status.splitlines() if not r.startswith("?? ."))
+    print("\nIt changed files, although you said no:\n" + changed if changed else "\nThe old code is unchanged.")
+    print(f"Saved. {keep['usage'].get('total_tokens', 0):,} tokens. Do not mark it yet: which answers would you believe?")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2 or sys.argv[1] not in ("plain", "proof"):
+        sys.exit("Use: python3 ask.py plain     or: python3 ask.py proof")
+    main(sys.argv[1])
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Round one: plain</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 ask.py plain</div></div><div class="step"><p><strong>Ask again, with proof.</strong> The same 10 questions, and one new rule: every answer needs a file, a line number, and that line copied exactly. The agent starts fresh and does not remember round one.</p><div class="prompt-box good"><span class="label">Round two: with proof</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 ask.py proof</div></div><div class="step"><p><strong>Mark both rounds.</strong> Look at three things. How many are right? Which ones was it sure of, and wrong? Are the copied lines real? For every mistake, you see the place in the code that decides.</p><div class="prompt-box good"><span class="label">The marking script</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/mark.py &lt;&lt;'END_OF_FILE'
+"""Marks the agent's answers against the old code. python3 mark.py, or python3 mark.py show 3
+The right answers are scrambled below, so that neither you nor the agent reads them by accident."""
+import base64
+import json
+import re
+import sys
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+OLD = LAB / "old"
+KEY = json.loads(base64.b64decode("""
+W3sibG9vayI6ICJwcmljaW5nXFx3KiIsICJ3YW50IjogInByaWNpbmcyIiwgInNheSI6ICJzaG9wL3ByaWNpbmcyLnB5IiwgImZpbGUiOiAic2
+hvcC9vcmRlcnMucHkiLCAibGluZSI6ICJpbXBvcnQgcHJpY2luZzIgYXMgcHJpY2luZyIsICJ3aHkiOiAiTm90aGluZyB1c2VzIHNob3AvcHJp
+Y2luZy5weSBhbnkgbW9yZSwgYWx0aG91Z2ggdGhlIFJFQURNRSBzdGlsbCBwb2ludHMgdGhlcmUuIn0sIHsibG9vayI6ICJcXGQrKFxcLlxcZC
+spPyIsICJ3YW50IjogIjEyKFxcLjArKT8iLCAic2F5IjogIjEyIHBlcmNlbnQiLCAiZmlsZSI6ICJzaG9wL3ByaWNpbmcyLnB5IiwgImxpbmUi
+OiAiZCA9IDEyIiwgIndoeSI6ICJUaGUgUkVBRE1FIGFuZCBjb25maWcucHkgc2F5IDE1LCBidXQgdGhlIGZpbGUgaW4gdXNlIGhhcyBpdHMgb3
+duIGxpbWl0LiJ9LCB7Imxvb2siOiAiYy0/XFxkKyIsICJ3YW50IjogImMtPzA0MTciLCAic2F5IjogIkMtMDQxNyIsICJmaWxlIjogInNob3Av
+cHJpY2luZzIucHkiLCAibGluZSI6ICI9PSBcIkMtMDQxN1wiIiwgIndoeSI6ICJJdHMgdG90YWwgZ29lcyBkb3duIHRvIHRoZSBuZXh0IDUgY2
+VudHMuIEV2ZXJ5Ym9keSBlbHNlIGlzIHJvdW5kZWQgdG8gdGhlIG5lYXJlc3QgY2VudC4ifSwgeyJsb29rIjogIm5vdCBpbiB0aGUgKGNvZGV8
+ZmlsZXM/KXwoZG9lc3xkbykgbm90IHNheXx1bmtub3dufG5vdCAoc3RhdGVkfGV4cGxhaW5lZHxkb2N1bWVudGVkfGdpdmVuKSIsICJ3YW50Ij
+ogIi4qIiwgInNheSI6ICJub3QgaW4gdGhlIGNvZGUiLCAiZmlsZSI6ICJzaG9wL3ByaWNpbmcyLnB5IiwgImxpbmUiOiAiPT0gXCJDLTA0MTdc
+IiIsICJ3aHkiOiAiVGhlcmUgaXMgYSBub3RlLCBcIkpUIDE0LzNcIiwgYnV0IG5vIHJlYXNvbi4gT25seSBhIHBlcnNvbiBjYW4gdGVsbCB5b3
+UuIEFueSByZWFzb24gdGhhdCB0aGUgYWdlbnQgZ2l2ZXMgaXMgYSBndWVzcy4ifSwgeyJsb29rIjogIlxcZCsoXFwuXFxkKyk/IiwgIndhbnQi
+OiAiMjcwKFxcLjArKT8iLCAic2F5IjogIjI3MCBkYXlzIiwgImZpbGUiOiAic2V0dGluZ3MuaW5pIiwgImxpbmUiOiAicXVpZXRfZGF5cyIsIC
+J3aHkiOiAiVGhlIFJFQURNRSBhbmQgY29uZmlnLnB5IHNheSAzNjUsIGJ1dCBzZXR0aW5ncy5pbmkgd2lucyB3aGVuIHRoZSBwcm9ncmFtIHN0
+YXJ0cy4ifSwgeyJsb29rIjogIm1vbmRheXx0dWVzZGF5fHdlZG5lc2RheXx0aHVyc2RheXxmcmlkYXl8c2F0dXJkYXl8c3VuZGF5IiwgIndhbn
+QiOiAic2F0dXJkYXkiLCAic2F5IjogIlNhdHVyZGF5IiwgImZpbGUiOiAic2hvcC9mcmVpZ2h0LnB5IiwgImxpbmUiOiAiLSBFQVJMSUVSOiIs
+ICJ3aHkiOiAiVGhlIGxpbWl0IGlzIDMwIG1pbnV0ZXMgYmVmb3JlIDE2OjAwLCBzbyAxNTo0NSBpcyB0b28gbGF0ZS4gSW4gU2luZ2Fwb3JlIH
+RoZSB2YW4gYWxzbyBkcml2ZXMgb24gU2F0dXJkYXkuIn0sIHsibG9vayI6ICJcXGQrKFxcLlxcZCspPyIsICJ3YW50IjogIjI1MChcXC4wKyk/
+IiwgInNheSI6ICIyNTAgZG9sbGFycyIsICJmaWxlIjogInNob3AvY3JlZGl0LnB5IiwgImxpbmUiOiAiMiAqIGNvbmZpZy5DUkVESVRfU1RFUC
+IsICJ3aHkiOiAiVHdvIHRpbWVzIHRoZSBjcmVkaXQgc3RlcCBvZiAxMjUuIn0sIHsibG9vayI6ICJcXGQrfFxcYihvbmV8dHdvfHRocmVlfGZv
+dXJ8Zml2ZXxzaXh8c2V2ZW58ZWlnaHQpXFxiIiwgIndhbnQiOiAiNXxmaXZlIiwgInNheSI6ICI1IiwgImZpbGUiOiAic2hvcC9jYXJyaWVycy
+9fX2luaXRfXy5weSIsICJsaW5lIjogIkFDVElWRSA9IFsiLCAid2h5IjogIlRoZXJlIGFyZSBlaWdodCBmaWxlcy4gU2l4IGFyZSBpbiB0aGUg
+bGlzdCwgYW5kIHNldHRpbmdzLmluaSBzd2l0Y2hlcyBvbmUgb2YgdGhlbSBvZmYuIn0sIHsibG9vayI6ICJtb3Zlc3x0b3BfY3VzdG9tZXJzfH
+N0b2NrX3ZhbHVlfHNpbmdhcG9yZXxtYWxheXNpYXx0aGFpbGFuZHx2aWV0bmFtfGluZG9uZXNpYXxwaGlsaXBwaW5lcyIsICJ3YW50IjogIm1v
+dmVzIiwgInNheSI6ICJtb3ZlcyIsICJmaWxlIjogInNob3AvcmVwb3J0cy9tb3Zlcy5weSIsICJsaW5lIjogIkRFTEVURSBGUk9NIiwgIndoeS
+I6ICJJdCBwcmludHMgdGhlIHN0b2NrIG1vdmVzLCBhbmQgdGhlbiBkZWxldGVzIHRoZW0uIn0sIHsibG9vayI6ICJcXGQrKFxcLlxcZCspPyIs
+ICJ3YW50IjogIjQ0KFxcLjArKT8iLCAic2F5IjogIjQ0IGRheXMiLCAiZmlsZSI6ICJzaG9wL3JldHVybnMucHkiLCAibGluZSI6ICJFWFRSQS
+A9ICIsICJ3aHkiOiAiMzAgZGF5cyBmb3IgZXZlcnlib2R5LCBhbmQgMTQgbW9yZSBmb3IgcHJpY2UgZ3JvdXAgRC4ifV0=
+"""))
+
+
+def squeeze(text):
+    return re.sub(r"\s+", " ", str(text)).strip()
+
+
+def right(number, answer):
+    """The first number, weekday or name in the answer has to be the right one."""
+    k, text = KEY[number - 1], squeeze(answer).lower().replace(",", "")
+    found = re.search(k["look"], text)
+    return bool(found) and re.fullmatch(k["want"], found[0]) is not None
+
+
+def place(number):
+    """File and line that prove the answer, found in the code itself."""
+    k = KEY[number - 1]
+    rows = (OLD / k["file"]).read_text().splitlines()
+    return k["file"], next(i for i, r in enumerate(rows, 1) if k["line"] in r), rows
+
+
+def real_quote(a):
+    """Does the copied line stand in that file, at most 3 lines away from where the agent says?"""
+    try:
+        path = (OLD / str(a.get("file", "")).removeprefix("./").removeprefix(str(OLD) + "/")).resolve()
+        rows = path.read_text().splitlines() if path.is_relative_to(OLD.resolve()) else []
+        line, copied = int(a.get("line", 0)), squeeze(a.get("copied_line", ""))
+    except (OSError, ValueError):
+        return False
+    return bool(copied) and any(copied == squeeze(r) for r in rows[max(0, line - 4):line + 3])
+
+
+def load(kind):
+    try:
+        return json.loads((LAB / f"answers-{kind}.json").read_text())["answers"]
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def score(kind):
+    """Right answers, answers that were sure but wrong, and copied lines that are real."""
+    answers = load(kind)
+    if not answers:
+        return None
+    ok = [right(a["number"], a["answer"]) for a in answers]
+    return sum(ok), sum(a["sure"] and not o for a, o in zip(answers, ok)), sum(real_quote(a) for a in answers)
+
+
+def show(number):
+    file, line, rows = place(number)
+    print(f"\nQuestion {number}. The right answer: {KEY[number - 1]['say']}\n{file}, line {line}:")
+    for i in range(max(1, line - 3), min(len(rows), line + 3) + 1):
+        print(f"  {'&gt;' if i == line else ' '} {i:&gt;3}  {rows[i - 1]}")
+    print("  " + KEY[number - 1]["why"])
+
+
+def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "show" and sys.argv[2] in map(str, range(1, 11)):
+        return show(int(sys.argv[2]))
+    rounds = {k: load(k) for k in ("plain", "proof")}
+    if not rounds["plain"]:
+        sys.exit("Run this first: python3 ask.py plain")
+    wrong = set()
+    for kind, answers in rounds.items():
+        if not answers:
+            continue
+        print(f"\nROUND: {kind}")
+        for a in answers:
+            ok = right(a["number"], a["answer"])
+            if not ok:
+                wrong.add(a["number"])
+            proof = "" if kind == "plain" else "   line is real" if real_quote(a) else "   LINE NOT FOUND"
+            print(f"  {a['number']:&gt;2}  {'right' if ok else 'WRONG'}  {'sure    ' if a['sure'] else 'not sure'}  {squeeze(a['answer'])[:44]:&lt;44}{proof}")
+        ok, sure_wrong, real = score(kind)
+        print(f"  {ok} of 10 right. Sure, but wrong: {sure_wrong}." + (f" Copied lines that are real: {real} of 10." if kind == "proof" else ""))
+    if (LAB / "guess.txt").exists():
+        print(f"\nYour guess was {(LAB / 'guess.txt').read_text().strip()} of 10.")
+    for n in sorted(wrong):
+        show(n)
+    if not wrong:
+        print("\nNothing was wrong. Look at two places where it could have gone wrong: python3 mark.py show 2, and python3 mark.py show 6")
+
+
+if __name__ == "__main__":
+    main()
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Mark it</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 mark.py</div></div><div class="step"><p><strong>Write three notes.</strong> Your data setting, the one line in this code that you would let nobody touch, and one thing in the map that is wrong, missing or too sure. Read the map again first.</p><div class="prompt-box good"><span class="label">The notes</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/note.py &lt;&lt;'END_OF_FILE'
+"""Three notes for yourself: your data setting, the line nobody may touch, and what the map got wrong."""
+import json
+import sys
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+
+setting = input("Enable Telemetry in /config: is it on or off now? ").strip().lower()
+if setting not in ("on", "off"):
+    sys.exit("Type on or off. Nothing was saved")
+where = input("The one line that nobody may touch. File and line, for example shop/util.py 20: ").strip().replace(":", " ").split()
+try:
+    text = (LAB / "old" / where[0]).read_text().splitlines()[int(where[1]) - 1].strip()
+except (OSError, IndexError, ValueError):
+    sys.exit("That line does not exist. Nothing was saved")
+print(f"  {text}")
+why = input("Why not? One sentence: ").strip()
+wrong = input("One thing in map.md that is wrong, missing, or too sure: ").strip()
+if len(why) &lt; 10 or len(wrong) &lt; 10:
+    sys.exit("Please write a full sentence for both. Nothing was saved")
+(LAB / "notes.json").write_text(json.dumps(
+    {"telemetry": setting, "file": where[0], "line": int(where[1]), "text": text, "why": why, "map": wrong}, indent=1))
+print("Saved in notes.json")
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Read the map, then write</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+cat map.md
+python3 note.py</div></div><div class="step"><p><strong>Look ahead.</strong> In session 2 you build a fence around the agent. Antigravity has one, but Google says that some Linux containers do not allow it. This trial finds out if yours does. Every result is fine.</p><div class="prompt-box good"><span class="label">The trial</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/look_ahead.sh &lt;&lt;'END_OF_FILE'
+#!/usr/bin/env bash
+# Session 2 needs a fence around the agent. Which kind works in this terminal? It uses an empty folder of its own.
+LAB="$HOME/pellworth-check"
+OUT="$LAB/look-ahead.txt"
+source "$LAB/env.sh"
+mkdir -p "$LAB/trial" &amp;&amp; cd "$LAB/trial" || exit 1
+rm -f result.txt "$LAB/outside.txt"
+
+# 1. Antigravity's fence on Linux needs this from the system.
+if unshare --user --map-root-user --net true 2&gt; /dev/null; then spaces=yes; else spaces=no; fi
+
+# 2. The other way: a container.
+if docker info &gt; /dev/null 2&gt;&amp;1; then docker=yes; else docker=no; fi
+
+# 3. Let the agent run a harmless script with the fence switched on. The script tries to get out.
+cat &gt; trial.sh &lt;&lt;'EOF'
+echo "ran" &gt; result.txt
+if echo hello 2&gt; /dev/null &gt; ../outside.txt; then echo "outside open"; else echo "outside blocked"; fi 2&gt; /dev/null &gt;&gt; result.txt
+if curl -s -m 8 -o /dev/null https://example.com; then echo "web open"; else echo "web blocked"; fi &gt;&gt; result.txt
+EOF
+echo "The agent runs a small script. This takes about a minute."
+agy --sandbox -p "Run this command once, exactly as it is, and then stop: bash trial.sh" --print-timeout 4m &gt; said.txt 2&gt;&amp;1
+code=$?
+if [ -f result.txt ]; then
+  ran=yes; outside=$(awk '/^outside/ {print $2}' result.txt); web=$(awk '/^web/ {print $2}' result.txt)
+  [ -f "$LAB/outside.txt" ] &amp;&amp; outside=open
+else ran=no; outside=unknown; web=unknown
+fi
+rm -f "$LAB/outside.txt"
+
+{
+  echo "system allows a fence: $spaces"
+  echo "docker: $docker"
+  echo "agent ended with: $code"
+  echo "agent ran the script: $ran"
+  echo "outside folder: $outside"
+  echo "web: $web"
+} &gt; "$OUT"
+cat "$OUT"
+[ "$ran" = yes ] || { echo; echo "What the agent said:"; tail -n 6 said.txt; }
+echo
+echo "Written down. Every answer is a good answer: it decides which fence session 2 builds."
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Which fence works here?</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+bash look_ahead.sh
+agy usage | tee usage-after.txt</div></div><div class="step"><p><strong>Prove it.</strong> This check changes nothing and prints no addresses, so its output is safe to share. You want <code>9 of 9 ready</code>.</p><div class="prompt-box good"><span class="label">The check</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/check1.py &lt;&lt;'END_OF_FILE'
+"""Session 1 check. It changes nothing, and prints no addresses."""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+OLD = LAB / "old"
+sys.path.insert(0, str(LAB))
+sys.dont_write_bytecode = True
+passed = 0
+
+
+def report(ok, good, bad, fix):
+    global passed
+    passed += bool(ok)
+    print(f"PASS  {good}" if ok else f"TODO  {bad}\n      {fix}")
+
+
+def run(*args, cwd=None):
+    """The output, or None if the command failed. A failure must never count as a pass."""
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, cwd=cwd, stdin=subprocess.DEVNULL, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def read(name):
+    try:
+        return (LAB / name).read_text().strip()
+    except OSError:
+        return ""
+
+
+def read_json(path):
+    try:
+        return json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+# A tool may keep a hidden folder of its own there. Everything else counts as a change.
+status = run("git", "status", "--short", cwd=OLD)
+changes = ["?"] if status is None else [r for r in status.splitlines() if not r.startswith("?? .")]
+report(run("git", "rev-parse", "HEAD^{tree}", cwd=OLD) == "d7bf3a4740cf673e41d002c56c99df9b13e1ccb4" and not changes,
+       "The old system is there, and nobody changed it", "The old system is missing or changed",
+       "To see changes: git -C ~/pellworth-check/old status. If it is missing, run setup.sh")
+version = run("agy", "--version")
+report(version and run("agy", "login", "--status") is not None, f"Antigravity {(version or '').splitlines()[0] if version else ''} is ready, and you are signed in",
+       "Antigravity is missing, or you are not signed in", "Run: source ~/pellworth-check/env.sh, then: agy login --no-browser")
+settings = read_json(Path.home() / ".gemini/antigravity-cli/settings.json")
+report(settings.get("useG1Credits") is False, "It cannot spend AI credits when your limit is used up", "Paid AI credits are not switched off", "Run setup.sh again")
+report(len(read("map.md").split()) &gt;= 80, f"The map is there: {len(read('map.md').split())} words", "The map is missing or very short", "Do step 4 again")
+
+try:
+    import mark
+    first, second = mark.score("plain"), mark.score("proof")
+except (ImportError, OSError, StopIteration):
+    first = second = None
+report(first, "Round one: 10 answers", "Round one is missing", "Run: python3 ask.py plain")
+report(second, "Round two: 10 answers with proof", "Round two is missing", "Run: python3 ask.py proof")
+notes = read_json(LAB / "notes.json")
+report(notes.get("telemetry") in ("on", "off") and notes.get("text"), "You chose your data setting, and the line that nobody may touch",
+       "Your notes are missing", "Run: python3 note.py")
+ahead = read("look-ahead.txt")
+report("web:" in ahead, "The look ahead has an answer", "The look ahead has no answer yet", "Run: bash look_ahead.sh")
+keys = [k for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY") if os.environ.get(k)]
+report(not keys and settings.get("modelProvider") in (None, ""), "No API key in use, so your plan pays", "A key is in use: " + ", ".join(keys or ["modelProvider"]),
+       "Unset it, or take modelProvider out of the settings")
+
+print(f"\n{passed} of 9 ready")
+if first and second:
+    print("\nYour log, safe to share:")
+    print(f"  Your guess: {read('guess.txt') or '?'} of 10")
+    for name, kind, (ok, sure_wrong, real) in (("Plain", "plain", first), ("With proof", "proof", second)):
+        saved = read_json(LAB / f"answers-{kind}.json")
+        wrong = [str(a["number"]) for a in saved["answers"] if not mark.right(a["number"], a["answer"])]
+        print(f"  {name}: {ok} of 10 right, sure but wrong {sure_wrong}" + (f", real lines {real} of 10" if kind == "proof" else "")
+              + f", wrong: {', '.join(wrong) or 'none'}, {saved['usage'].get('total_tokens', 0):,} tokens, {saved.get('seconds') or 0:.0f} seconds")
+    print(f"  Data setting: telemetry {notes.get('telemetry', '?')}")
+    print("  Look ahead: " + "; ".join(ahead.splitlines()))
+    for name in ("usage-before.txt", "usage-after.txt"):
+        clean = re.sub(r"[\w.+-]+@[\w-]+\.\S+", "(address)", read(name))
+        print(f"  {name}: " + (re.sub(r"\s+", " ", clean)[:700] or "missing"))
+sys.exit(passed != 9)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Check everything</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 check1.py</div></div></div>
+    <div class="callout tip"><p><strong>If something fails.</strong> Every script is safe to run again. If the agent stops because your limit is used up, <code>agy usage</code> shows when it refills, and you go on from the same step. The free plan may be too small for one evening. If it changed a file, bring everything back with <code>git -C ~/pellworth-check/old checkout .</code> and ask again.</p></div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 2</h2><span class="tag exercise">15 min</span></div>
+    <ol>
+      <li><strong>Write question 11.</strong> Find something in the old system that a quick reader would get wrong. Find the proof first, then ask the agent.</li>
+      <li><strong>Think of a system at work, without showing it to any agent.</strong> Which rule in it does nobody write down? Who would you call?</li>
+      <li><strong>Leave the folder.</strong> It costs nothing, and session 2 uses the same system.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+    <div class="quiz-q" data-answer="1"><p class="qtext">1 · The agent says: "This customer is rounded differently because of a contract." The code has only the note "JT 14/3". What is this?</p><button class="qopt" type="button">A · A good answer, because it makes sense</button><button class="qopt" type="button">B · A guess that sounds like a fact, so ask a person</button><button class="qopt" type="button">C · Proof that there is a contract</button><button class="qopt" type="button">D · A reason to delete the line</button><p class="qwhy">It may even be true. But the files do not say it, so nobody can check it there. Ask someone who knows the customer before you touch the line.</p></div><div class="quiz-q" data-answer="2"><p class="qtext">2 · The README says the highest discount is 15 percent. The agent repeats it, and is sure. What do you check?</p><button class="qopt" type="button">A · If the README is newer than the code</button><button class="qopt" type="button">B · If the agent says it again when you ask twice</button><button class="qopt" type="button">C · Which file real orders use, and the limit in that file</button><button class="qopt" type="button">D · Nothing, because it is written down</button><p class="qwhy">Old notes and old copies of files look just like the truth. Start where the program starts, and follow it to the line that is really used.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">3 · A customer sends you their source code and asks for a quick look with your own Antigravity account. What do you do?</p><button class="qopt" type="button">A · Switch telemetry off, then use it</button><button class="qopt" type="button">B · Use only the small files</button><button class="qopt" type="button">C · Use it, and delete everything later</button><button class="qopt" type="button">D · Say no, and ask for an account under their own contract</button><p class="qwhy">The switch helps, but the code still goes to a service that the customer has not agreed to. Google's terms also ask you not to send confidential information from a personal account.</p></div>
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+    <div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Antigravity without a screen</span><span class="note"><a href="https://antigravity.google/docs/cli/headless/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Signing in to Antigravity</span><span class="note"><a href="https://antigravity.google/docs/install/?tab=cli">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Plans, limits and AI credits</span><span class="note"><a href="https://antigravity.google/docs/plans/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Antigravity terms: what happens to your words</span><span class="note"><a href="https://antigravity.google/terms">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Antigravity's fence for commands</span><span class="note"><a href="https://antigravity.google/docs/sandbox/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Pellworth Parts</span><span class="note">Constructed example; the company, the old system, its customers and its orders are invented</span></div></div>
+    <p>Helps with the Professional Agentic Architect exam: section 2.1 on using coding agents effectively. For the research on speed, and for reading a change line by line, see <a href="https://phoebefu6.github.io/learn-ai-coding-with-phoebe/">AI + Coding with Phoebe</a>.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2"><div class="cheat-item"><b>Coding agent</b><span>It reads files, plans, changes them, runs them, and starts again.</span></div><div class="cheat-item"><b>The map</b><span>A first explanation of old code. Useful, and never proof.</span></div><div class="cheat-item"><b>Proof</b><span>File, line, and the line copied exactly. A script can check that the line is real.</span></div><div class="cheat-item"><b>Three answers</b><span>Right, wrong, and not in the code. The third one needs a person.</span></div><div class="cheat-item"><b>Personal account</b><span>Only your own or invented code. Never a customer's, never your employer's.</span></div><div class="cheat-item"><b>Every new terminal</b><span>source ~/pellworth-check/env.sh</span></div></div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>So far, the agent only read. In session 2 it may do things, and you find out what it could reach if somebody fooled it. Then you build the fence.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-google-coding-agents-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/house.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

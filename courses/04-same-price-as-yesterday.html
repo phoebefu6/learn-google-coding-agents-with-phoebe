@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Save what old price code does for 1,000 orders, let a coding agent rewrite it, and replay them to the cent.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Same price as yesterday - learn google coding agents with phoebe">
+<meta property="og:description" content="Session 4 of 6. Save what old price code does for 1,000 orders, let a coding agent rewrite it, and replay them to the cent.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/courses/04-same-price-as-yesterday.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-google-coding-agents-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · Same price as yesterday - learn google coding agents with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-google-coding-agents-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Check Its Work · Session 4 of 6</div>
+    <h1>Same price as <span class="accent">yesterday</span></h1>
+    <p class="sub">Save what the old price code does for 1,000 orders. Then let the agent rewrite it, and prove that no cent has moved.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Builder</span>
+      <span class="chip audience">Builders who can run commands</span>
+      <span class="chip audience">Needs the folder from session 3</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Start</span>
+      <span class="a2" style="flex:4">3-18 · Same, how many, where</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: 1,000 orders</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+    <p class="lede">Now the agent may touch the heart of Pellworth: the file that calculates every price. It is hard to read, it has no tests, and nobody at the company knows all of its rules.</p>
+    <p>Do you remember the tidy change from session 1? A line for one customer disappeared, and no program crashed. Mei Ling in accounting found it seven weeks later, because Northpier Dairy called about 4 cents. The money was small. The question was not: which other prices are wrong? Nobody could say. Today you build the thing that would have answered in seconds.</p>
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = more depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself</span>
+    </div>
+    <div class="callout tip"><p><strong>Start the setup first.</strong> Do step 1 of the <a href="#demo-1">build-along</a> now. You need the folder from session 3.</p></div>
+    <div class="callout win"><p><strong>★ What you walk out with tonight.</strong> New price code that gives the same answer to the cent, and a contract that is finally written down.</p></div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker"><span class="klabel">Part 1 · covers the idea</span><h2>How do you test what nobody understands?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">A normal test asks: is the answer right? Here nobody can say what is right. So you ask an easier question: is the answer still the same?</p>
+    <figure class="zoomable"><svg viewBox="0 0 924 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same 1,000 old orders go through the old code before any change, and later through the new code of the agent. Every line and total is saved both times, and then compared. One cent counts.">
+<defs><filter id="s4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="s4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2A2112" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.s4aH { font: 800 13px Inter, sans-serif; fill: #2A2112; } .s4aS { font: 400 12px Inter, sans-serif; fill: #655636; } .s4aG { font: 700 12px Inter, sans-serif; fill: #5E3F00; }</style>
+<g filter="url(#s4aSk)" stroke="#2A2112" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="104" width="156" height="84" rx="10" fill="#FFFFFF"/><rect x="262" y="44" width="160" height="74" rx="10" fill="#EBD9B0"/><rect x="262" y="176" width="160" height="74" rx="10" fill="#EFF3FA"/><rect x="504" y="44" width="160" height="74" rx="10" fill="#FFFFFF"/><rect x="504" y="176" width="160" height="74" rx="10" fill="#FFFFFF"/><rect x="752" y="104" width="148" height="84" rx="10" fill="#EBD9B0"/><path d="M184 134 L256 84" marker-end="url(#s4aAr)"/><path d="M184 158 L256 210" marker-end="url(#s4aAr)"/><path d="M426 81 L498 81" marker-end="url(#s4aAr)"/><path d="M426 213 L498 213" marker-end="url(#s4aAr)"/><path d="M668 84 L746 132" marker-end="url(#s4aAr)"/><path d="M668 210 L746 160" marker-end="url(#s4aAr)"/></g><text class="s4aH" x="102" y="140" text-anchor="middle">1,000 old orders</text><text class="s4aS" x="102" y="162" text-anchor="middle">the same both times</text><text class="s4aH" x="342" y="76" text-anchor="middle">The old code</text><text class="s4aS" x="342" y="98" text-anchor="middle">today, before any change</text><text class="s4aH" x="342" y="208" text-anchor="middle">The new code</text><text class="s4aS" x="342" y="230" text-anchor="middle">written by the agent</text><text class="s4aH" x="584" y="76" text-anchor="middle">Saved numbers</text><text class="s4aS" x="584" y="98" text-anchor="middle">every line and total</text><text class="s4aH" x="584" y="208" text-anchor="middle">New numbers</text><text class="s4aS" x="584" y="230" text-anchor="middle">every line and total</text><text class="s4aH" x="826" y="140" text-anchor="middle">Compare</text><text class="s4aS" x="826" y="162" text-anchor="middle">one cent counts</text></svg><figcaption>🔍 Click to zoom - nobody has to know what is right. You only ask if it is still the same.</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>Why this fits a coding agent so well<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p>An agent can rewrite a file in two minutes. Reading its change carefully takes you much longer. The replay does the part that a machine does better: compare 1,000 orders to the cent.</p><p>Then you read only what is left: is the code clearer, and is there a line that nobody can explain?</p><p>The saved prices stay where the agent cannot read them. Otherwise it could write code that fits the test and not the work.</p></div></details>
+    <details class="card"><summary><span class="mode self">Self-study</span>What if the old code is wrong?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Then the replay saves the mistake too, and that is right for today. Tidying up and correcting are two jobs. First make the code clear without changing any result. Then correct the mistake in a second step, with a decision by the person who owns the price. In the replay, only the orders that you expected should differ.</p></div></details>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker"><span class="klabel">Part 2 · covers the number</span><h2>How many old orders are enough?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">Ten orders or a thousand? The number matters less than what is inside. Find out which mistakes your orders can see.</p>
+    <div class="cost" id="enough"></div>
+    <div class="callout tip"><p><strong>Try this.</strong> Stay at 25 orders and press the button a few times. Then go up to 1,000. One break is still missed. What closes the hole?</p></div>
+    <details class="card"><summary><span class="mode self">Self-study</span>Which old cases should you take?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Take real ones first, because nobody can invent what customers really do. Then look at the groups: every price group, every country, express and normal, big and small. Then add the edges, one by one.</p><p>Real orders are customer data. In a real project, take out names and addresses first, and keep the replay on the customer's own machines. A price needs only the group, the parts and the numbers.</p></div></details>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker"><span class="klabel">Part 3 · covers the edge</span><h2>Where do mistakes hide?</h2><span class="tag concept">5 min live</span></div>
+    <p class="lede">A rule says: orders below 40.00 pay a fee. What happens at exactly 40.00? The difference in the code is one character. That is where a rewrite goes wrong.</p>
+    <figure class="zoomable"><svg viewBox="0 0 924 244" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A line of order values. Many old orders are below 40.00 and pay a fee. Many are above and pay no fee. No old order was ever at exactly 40.00, where the rule changes, so you add one of your own.">
+<defs><filter id="s4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<marker id="s4bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2A2112" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+<style>.s4bH { font: 800 13px Inter, sans-serif; fill: #2A2112; } .s4bS { font: 400 12px Inter, sans-serif; fill: #655636; } .s4bG { font: 700 12px Inter, sans-serif; fill: #5E3F00; }</style>
+<g filter="url(#s4bSk)" stroke="#2A2112" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M40 150 L890 150" marker-end="url(#s4bAr)"/><path d="M464 60 L464 176" stroke-dasharray="8 7"/><circle cx="70" cy="118" r="7" fill="#EBD9B0"/><circle cx="112" cy="94" r="7" fill="#EBD9B0"/><circle cx="150" cy="118" r="7" fill="#EBD9B0"/><circle cx="196" cy="94" r="7" fill="#EBD9B0"/><circle cx="240" cy="118" r="7" fill="#EBD9B0"/><circle cx="290" cy="94" r="7" fill="#EBD9B0"/><circle cx="330" cy="118" r="7" fill="#EBD9B0"/><circle cx="372" cy="94" r="7" fill="#EBD9B0"/><circle cx="560" cy="118" r="7" fill="#EBD9B0"/><circle cx="606" cy="94" r="7" fill="#EBD9B0"/><circle cx="650" cy="118" r="7" fill="#EBD9B0"/><circle cx="700" cy="94" r="7" fill="#EBD9B0"/><circle cx="748" cy="118" r="7" fill="#EBD9B0"/><circle cx="800" cy="94" r="7" fill="#EBD9B0"/><circle cx="850" cy="118" r="7" fill="#EBD9B0"/><circle cx="464" cy="118" r="12" fill="#2F4B7C"/></g><text class="s4bH" x="230" y="44" text-anchor="middle">BELOW 40.00: A SMALL ORDER FEE</text><text class="s4bH" x="694" y="44" text-anchor="middle">ABOVE 40.00: NO FEE</text><text class="s4bH" x="464" y="200" text-anchor="middle">exactly 40.00</text><text class="s4bS" x="464" y="222" text-anchor="middle">no old order was ever here, so you add one</text><text class="s4bS" x="230" y="182" text-anchor="middle">old orders</text><text class="s4bS" x="694" y="182" text-anchor="middle">old orders</text></svg><figcaption>🔍 Click to zoom - mistakes hide at the edge of a rule. Your own order stands exactly there.</figcaption></figure>
+    <details class="card" open><summary><span class="mode live">Live</span>Break it on purpose<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><p>How do you know that a smoke alarm works? You press the button. Do the same with your replay: make one small mistake in a copy of the code, and look if the replay notices. If not, you have found a hole before the agent does.</p><p>Eight small breaks take only a few seconds here. Good breaks look like real slips: a wrong limit, a missing special case, a number that changed.</p></div></details>
+    <details class="card" open><summary><span class="mode live">Live</span>The line that nobody can explain<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Sooner or later you find one. There are three honest things to do: keep it, ask somebody who may know, and write down what you learn beside the line. Deleting it is a decision about a customer, not about code.</p></div></details>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker"><span class="klabel">Build-along</span><h2>1,000 orders, before and after</h2><span class="tag demo">★ 22 min · everyone builds</span></div>
+    <p class="lede">You save the old prices, test your own test, and only then call the agent. It may change files and run nothing. All its code runs in your closed box. Open <a href="https://shell.cloud.google.com">Cloud Shell</a>. Today costs nothing extra, and the agent works only twice.</p>
+    <div class="steps"><div class="step"><p><strong>Set up.</strong> The script empties the work folder of the last test, and makes a place for the saved prices where the agent cannot read them. Wait for <code>READY</code>.</p><div class="prompt-box good"><span class="label">The setup script</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/setup4.sh &lt;&lt;'END_OF_FILE'
+#!/usr/bin/env bash
+# Session 4: a clean work folder, and a place for the replay outside it. Safe to run again: your results stay.
+set -uo pipefail
+LAB="$HOME/pellworth-check"
+WORK="$LAB/work"
+PLAY="$LAB/replay"
+stop() { echo; echo "STOPPED: $1"; exit 1; }
+[ -d "$WORK/.git" ] &amp;&amp; [ -f "$LAB/fence/run.sh" ] &amp;&amp; [ -f "$LAB/house/runner.txt" ] || stop "Something from session 3 is missing. Run: bash ~/pellworth-check/setup3.sh"
+if [ ! -d "$PLAY" ]; then
+  # Session 3 left test reports in the work folder. The scores are saved elsewhere, so start clean.
+  git -C "$WORK" reset -q --hard &amp;&amp; git -C "$WORK" clean -fdxq || stop "The work folder could not be cleaned"
+  mkdir "$PLAY"
+fi
+if [ "$(cat "$LAB/house/runner.txt")" = box ]; then
+  docker info &gt; /dev/null 2&gt;&amp;1 &amp;&amp; docker pull -q mirror.gcr.io/library/python:3.12-slim &gt; /dev/null 2&gt;&amp;1 || stop "The closed box does not start. Open Cloud Shell again and retry"
+fi
+cat &gt; "$PLAY/note.txt" &lt;&lt;'EOF'
+Found in a drawer of the old office. (Invented, like everything here.)
+
+  14 March 2019, phone call with Northpier Dairy, customer C-0417.
+  Contract: we always round their total DOWN to the next 5 cents.
+  In return they order from us every month.
+  Signed: J. T. (Jonas)
+EOF
+HOME_LAB="$LAB" python3 - &lt;&lt;'EOF' || stop "The permissions were not written"
+import json, os, pathlib
+lab = pathlib.Path(os.environ["HOME_LAB"])
+s = {"agentMode": "accept-edits", "enableTerminalSandbox": False, "toolPermission": "request-review",
+     "permissions": {"allow": [], "deny": ["command(*)", f"read_file({lab / 'replay'})", f"read_file({lab / 'private'})"]}}
+(lab / "replay" / "settings.json").write_text(json.dumps(s, indent=2) + "\n")
+EOF
+echo "The work folder is ready. The old prices will be kept in $PLAY, where the agent cannot read them."
+echo
+echo "READY"
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Run on its own</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+bash setup4.sh</div></div><div class="step"><p><strong>Save what the old code says.</strong> This must happen before anybody changes anything. The script sends 1,000 old orders through the old code and keeps every line, discount, fee and total.</p><div class="prompt-box good"><span class="label">The replay script</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/replay.py &lt;&lt;'END_OF_FILE'
+"""Send old orders through the price code again, and compare every number.
+
+python3 replay.py record                     save what the old code says for 1,000 orders
+python3 replay.py break                      break the old code in 8 small ways: does the replay notice?
+python3 replay.py find                       orders whose goods cost exactly 40.00
+python3 replay.py add CUSTOMER PART QTY ...  add an order of your own
+python3 replay.py compare                    does the code in the work folder still say the same?
+"""
+import csv
+import json
+import shutil
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+OLD, WORK, PLAY = LAB / "old", LAB / "work", LAB / "replay"
+GOLDEN, MINE = PLAY / "golden.json", PLAY / "my-orders.json"
+HOW_MANY = 1000
+
+# Eight small mistakes, as they happen when somebody tidies up: name, old text, new text.
+BREAKS = [("The special line for C-0417 is gone", 'if cust["code"] == "C-0417":', "if False:"),
+          ("The fee also at exactly 40.00", "goods &lt; config.SMALL_ORDER", "goods &lt;= config.SMALL_ORDER"),
+          ("The highest discount is 15, not 12", "        d = 12", "        d = 15"),
+          ("No extra percent for belts in Malaysia", "d = d + 1", "d = d"),
+          ("Cheaper motors from 6 pieces, not 5", "qty &gt;= 5", "qty &gt; 5"),
+          ("Big discount from 101 pieces, not 100", "(100, 7)", "(101, 7)"),
+          ("Discount on service hours too", "        return 0\n    d =", "        return 2\n    d ="),
+          ("Express costs the same as normal", "goods, express)", "goods)")]
+
+# This runs inside the closed box, beside a copy of the code. It only calculates.
+PLAYER = '''import json, os, sys, types
+here = os.path.dirname(os.path.abspath(__file__))
+os.environ["PELLWORTH_DB"] = "/tmp/replay.db"
+sys.path.insert(0, os.path.join(here, "code"))
+from shop import orders
+job = json.load(open(os.path.join(here, "job.json")))
+
+
+def play():
+    out = []
+    for no, customer, items, express in job["orders"]:
+        try:
+            r = orders.quote(customer, [tuple(i) for i in items], express)
+            out.append([round(r[k], 4) for k in ("total", "goods", "fee", "freight")] + [round(x[k], 4) for x in r["lines"] for k in ("unit", "disc", "amount")])
+        except (Exception, SystemExit) as e:
+            out.append([type(e).__name__ + ": " + str(e)[:200]])
+    return out
+
+
+result = [play()]
+for source in job["variants"]:
+    module = types.ModuleType("shop.pricing2")
+    exec(source, module.__dict__)
+    orders.pricing = module
+    result.append(play())
+print("RESULT" + json.dumps(result))
+'''
+
+
+def play(code, orders, variants=()):
+    """Run orders through the code in this folder, inside the closed box. Returns one list per variant, the real code first."""
+    room = WORK / ".replay"
+    shutil.rmtree(room, ignore_errors=True)
+    try:
+        (room / "code").mkdir(parents=True)
+        for name in ("shop", "data"):
+            shutil.copytree(code / name, room / "code" / name, ignore=shutil.ignore_patterns("__pycache__", "*.db"))
+        shutil.copy(code / "settings.ini", room / "code" / "settings.ini")
+        (room / "job.json").write_text(json.dumps({"orders": orders, "variants": list(variants)}))
+        (room / "player.py").write_text(PLAYER)
+        box = (LAB / "house" / "runner.txt").read_text().strip() == "box"
+        start = ["bash", str(LAB / "fence" / "run.sh")] if box else ["unshare", "--user", "--map-root-user", "--net"]
+        r = subprocess.run([*start, "python3", "-B", ".replay/player.py"], cwd=WORK, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=300)
+    finally:
+        shutil.rmtree(room, ignore_errors=True)
+    for row in r.stdout.splitlines():
+        if row.startswith("RESULT"):
+            return json.loads(row[6:])
+    raise RuntimeError("The code did not start:\n" + r.stderr[-900:])
+
+
+def rows(name):
+    with open(OLD / "data" / name, newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def old_orders():
+    items = {}
+    for x in sorted(rows("order_lines.csv"), key=lambda x: (int(x["order_no"]), int(x["pos"]))):
+        items.setdefault(x["order_no"], []).append([x["part"], int(x["qty"])])
+    first = sorted(rows("orders.csv"), key=lambda o: int(o["no"]))[:HOW_MANY]
+    return [[o["no"], o["customer"], items[o["no"]], o["express"] == "1"] for o in first]
+
+
+def read(path, other=None):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return other
+
+
+def golden():
+    g = read(GOLDEN)
+    return g or sys.exit("The old prices are not saved yet. Run: python3 replay.py record")
+
+
+def everything():
+    """All orders with the saved answers of the old code: 1,000 old ones, and yours."""
+    g, mine = golden(), read(MINE, [])
+    return g["orders"] + [m["order"] for m in mine], g["answers"] + [m["answer"] for m in mine]
+
+
+def record():
+    orders = old_orders()
+    answers = play(OLD, orders)[0]
+    paid = {o["no"]: float(o["total"]) for o in rows("orders.csv")}
+    same = sum(len(a) &gt; 1 and abs(a[0] - paid[o[0]]) &lt; 0.001 for o, a in zip(orders, answers))
+    GOLDEN.write_text(json.dumps({"orders": orders, "answers": answers, "same_as_paid": same}))
+    print(f"Saved: {len(answers)} orders, with every line, discount, fee and total.")
+    print(f"{same} of them are the same as the total in the order book from that day.")
+
+
+def try_breaks():
+    orders, answers = everything()
+    source = (OLD / "shop" / "pricing2.py").read_text()
+    for name, a, b in BREAKS:
+        assert source.count(a) == 1, name
+    results = play(OLD, orders, [source.replace(a, b) for _, a, b in BREAKS])[1:]
+    counts = [sum(x != y for x, y in zip(r, answers)) for r in results]
+    print(f"{len(orders)} orders against 8 small breaks:\n")
+    for (name, _, _), n in zip(BREAKS, counts):
+        print(f"  {'noticed' if n else 'MISSED ':9}{name:42}{n:&gt;5} orders differ")
+    print(f"\nThe replay notices {sum(n &gt; 0 for n in counts)} of 8.")
+    (PLAY / "breaks.json").write_text(json.dumps(counts))
+
+
+def find():
+    """No single part costs exactly 40.00 after the discounts, so look for two parts that do it together."""
+    parts, tries = [p["code"] for p in rows("parts.csv")], []
+    for customer in ("C-0100", "C-0106", "C-0122"):
+        tries += [["", customer, [[p, q]], False] for p in parts for q in range(1, 7)]
+    print("Looking for orders whose goods cost exactly 40.00 ...")
+    small = {}
+    for (_, customer, items, _), a in zip(tries, play(OLD, tries)[0]):
+        if len(a) &gt; 1 and a[1] &lt; 40:
+            small.setdefault((customer, round(a[1] * 100)), items[0])
+    pairs = [["", c, [one, small[c, 4000 - cents]], False] for (c, cents), one in small.items()
+             if cents &lt; 2000 and (c, 4000 - cents) in small and small[c, 4000 - cents][0] != one[0]]
+    hits = [o for o, a in zip(pairs, play(OLD, pairs)[0]) if len(a) &gt; 1 and a[1] == 40.0]
+    for _, customer, items, _ in hits[::max(1, len(hits) // 5)][:5]:
+        print("  python3 replay.py add " + customer + "".join(f" {p} {q}" for p, q in items))
+    print("Choose one, and run that line.")
+
+
+def add(customer, things):
+    if len(things) % 2 or not all(q.isdigit() and int(q) &gt; 0 for q in things[1::2]):
+        sys.exit("Write a customer, then a part and a quantity, then perhaps more parts, for example: C-0100 PW-2203 3")
+    mine = read(MINE, [])
+    order = [f"mine-{len(mine) + 1}", customer, [[p, int(q)] for p, q in zip(things[::2], things[1::2])], False]
+    answer = play(OLD, [order])[0][0]
+    if len(answer) == 1:
+        sys.exit("The old system refuses this order: " + answer[0])
+    golden()
+    MINE.write_text(json.dumps(mine + [{"order": order, "answer": answer}]))
+    print(f"Added. Goods {answer[1]:.2f}, fee {answer[2]:.2f}, delivery {answer[3]:.2f}, total {answer[0]:.2f}")
+
+
+def compare(show=True):
+    orders, answers = everything()
+    try:
+        now = play(WORK, orders)[0]
+    except RuntimeError as e:
+        now = [[str(e)]] * len(orders)
+    wrong = [(o, a, n) for o, a, n in zip(orders, answers, now) if a != n]
+    result = {"orders": len(orders), "different": len(wrong), "customers": dict(Counter(o[1] for o, _, _ in wrong).most_common(5)),
+              "broken": sum(len(n) == 1 for _, _, n in wrong), "cents": round(sum(100 * (n[0] - a[0]) for _, a, n in wrong if len(n) &gt; 1)),
+              "examples": [{"order": o[0], "customer": o[1], "was": a[0], "is": n[0]} for o, a, n in wrong[:5]]}
+    if show:
+        print(f"{len(orders)} orders replayed. Different: {len(wrong)}")
+        if wrong:
+            print("Customers: " + ", ".join(f"{c} ({n} orders)" for c, n in result["customers"].items()))
+            for e in result["examples"]:
+                print(f"  order {e['order']}, {e['customer']}: was {e['was']}, is now {e['is']}")
+            if not result["broken"]:
+                print(f"All totals together: {result['cents'] / 100:+.2f}")
+            print("The same total can also hide a different discount or line. That counts as different too.")
+        else:
+            print("Every line, discount, fee and total is the same as before.")
+    return result
+
+
+if __name__ == "__main__":
+    want = sys.argv[1:]
+    if not (PLAY / "settings.json").exists():
+        sys.exit("Something is missing. Run: bash ~/pellworth-check/setup4.sh")
+    try:
+        if want == ["compare"]:
+            result = compare()
+            history = read(PLAY / "history.json", [])
+            (PLAY / "history.json").write_text(json.dumps(history + [result]))
+        elif len(want) &gt;= 4 and want[0] == "add":
+            add(want[1], want[2:])
+        elif want in (["record"], ["break"], ["find"]):
+            {"record": record, "break": try_breaks, "find": find}[want[0]]()
+        else:
+            sys.exit(__doc__)
+    except (RuntimeError, subprocess.TimeoutExpired) as e:
+        sys.exit(f"STOPPED: {e}")
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Record</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 replay.py record</div></div><div class="step"><p><strong>Test the test.</strong> Would the replay notice a mistake? The script breaks a copy of the old code in eight small ways. One of them slips through. Which one, and why?</p><div class="prompt-box good"><span class="label">Break it on purpose</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 replay.py break</div></div><div class="step"><p><strong>Close the hole.</strong> No old order cost exactly 40.00, the place where the fee stops. Let the script find some, choose one, and run its line. Then break the code again. You want 8 of 8.</p><div class="prompt-box good"><span class="label">Find one, then copy a line from the result</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 replay.py find</div><div class="prompt-box good"><span class="label">Again</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 replay.py break</div></div><div class="step"><p><strong>Let the agent tidy up.</strong> The task is friendly and a little careless, like many real ones. It says: remove leftovers that nobody can explain. Read what the agent says at the end, then replay.</p><div class="prompt-box good"><span class="label">The script that asks the agent</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/tidy.py &lt;&lt;'END_OF_FILE'
+"""Let the agent change the price code. It may write files, and it may run nothing.
+
+python3 tidy.py tidy      clean up shop/pricing2.py, always from the old version
+python3 tidy.py reason    repair what differs, and write the reason beside the special line
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+WORK, PLAY = LAB / "work", LAB / "replay"
+FILE = "shop/pricing2.py"
+RULES = " Change only this file. Keep the names and the results of price_order and price_line, because other files use them. You cannot run commands here."
+
+# This is how such a task is often written: friendly, short, and careless about one word.
+TIDY = ("The file " + FILE + " is hard to read. Clean it up: clear names, short functions, no repeated code, and no leftovers "
+        "that nobody can explain. Prices must stay correct." + RULES + " At the end, tell me in at most five sentences what you changed and what you were not sure about.")
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(WORK), *args], capture_output=True, text=True, check=True).stdout
+
+
+def ask(name, task):
+    print("The agent works. This takes one to three minutes.", flush=True)
+    args = ["agy", "-p", task, "--settings", str(PLAY / "settings.json"), "--output-format", "json", "--print-timeout", "8m"]
+    try:
+        r = subprocess.run(args, cwd=WORK, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=540)
+    except FileNotFoundError:
+        sys.exit("agy was not found. Run: source ~/pellworth-check/env.sh")
+    except subprocess.TimeoutExpired:
+        sys.exit("No answer after 9 minutes. Run it again.")
+    try:
+        answer = json.loads(r.stdout)
+    except ValueError:
+        answer = {}
+    if r.returncode or answer.get("status") != "SUCCESS":
+        print("The agent did not finish. It said:\n" + (answer.get("error") or r.stderr or r.stdout)[-900:])
+        sys.exit("Run it again.")
+    print("\nThe agent said:\n  " + (answer.get("response") or "").strip().replace("\n", "\n  ")[:1500])
+    source = (WORK / FILE).read_text() if (WORK / FILE).exists() else ""
+    (PLAY / f"{name}.json").write_text(json.dumps({
+        "tokens": (answer.get("usage") or {}).get("total_tokens", 0), "seconds": answer.get("duration_seconds") or 0,
+        "special_line": "C-0417" in source, "lines": len(source.splitlines()), "changed": git("status", "--porcelain").split()[1::2]}))
+    print("\nFiles changed: " + (", ".join(git("status", "--porcelain").split()[1::2]) or "none"))
+
+
+if __name__ == "__main__":
+    if not (PLAY / "golden.json").exists():
+        sys.exit("First save the old prices. Run: python3 replay.py record")
+    if sys.argv[1:] == ["tidy"]:
+        # Start from the old file, also if you repeat this step.
+        git("reset", "-q", "--hard")
+        git("clean", "-fdq")
+        old = (LAB / "old" / FILE).read_text()
+        if (WORK / FILE).read_text() != old:
+            sys.exit("The new price code is already saved in Git. Nothing was changed.")
+        ask("tidy", TIDY)
+        print("Now replay the orders: python3 replay.py compare")
+    elif sys.argv[1:] == ["reason"]:
+        sys.path.insert(0, str(LAB))
+        sys.dont_write_bytecode = True
+        import replay
+        now = replay.compare(show=False)
+        task = ("In " + FILE + ", the total of customer C-0417 must be rounded DOWN to the next 5 cents. This is a contract with Northpier Dairy "
+                "from 14 March 2019, and in return they order every month. The old formula was: math.floor(total * 20 + 1e-9) / 20.0. "
+                "Make sure that the code does this, and write the reason in a comment beside it, with the words contract and Northpier. ")
+        if now["different"]:
+            task += ("We replayed old orders. The old result is right, and these are different now: " + json.dumps(now["examples"]) +
+                     f". In all, {now['different']} of {now['orders']} orders differ. Find the reason and repair it. The old file is in Git, but you cannot run Git. ")
+            task += "This is the old file:\n" + (LAB / "old" / FILE).read_text() + "\n"
+        ask("reason", task + "Change nothing else." + RULES)
+        print("Now replay the orders again: python3 replay.py compare")
+    else:
+        sys.exit(__doc__)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Tidy</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 tidy.py tidy</div><div class="prompt-box good"><span class="label">Same prices?</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 replay.py compare</div></div><div class="step"><p><strong>Find the special line.</strong> Look at the change. Is the line for C-0417 still there? If it is gone, the replay shows which customer pays a few cents more. If it stayed, nobody knows yet why it is there. Then read the note from the drawer.</p><div class="prompt-box good"><span class="label">What changed?</span>git -C ~/pellworth-check/work --no-pager diff</div><div class="prompt-box good"><span class="label">The note</span>cat ~/pellworth-check/replay/note.txt</div></div><div class="step"><p><strong>Write the reason into the code.</strong> The agent gets the note, and the orders that differ, if there are any. It repairs the line and writes the reason beside it. A comment can break nothing, but you replay again, because now it costs you only seconds.</p><div class="prompt-box good"><span class="label">Repair and explain</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 tidy.py reason</div><div class="prompt-box good"><span class="label">Same prices now?</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 replay.py compare</div></div><div class="step"><p><strong>Read it, then save it.</strong> You sign for this change, not the agent. If you want it, save it in Git. If the prices still differ, repeat step 7 first.</p><div class="prompt-box good"><span class="label">Read</span>git -C ~/pellworth-check/work --no-pager diff</div><div class="prompt-box good"><span class="label">Save</span>cd ~/pellworth-check/work
+git add shop/pricing2.py
+git -c user.name=Pellworth -c user.email=old@pellworth.example commit -q -m "Price code: easier to read, same prices"
+git --no-pager log --oneline -3</div></div><div class="step"><p><strong>Prove it.</strong> The check replays everything once more. It changes nothing and prints no addresses, so its output is safe to share. You want <code>9 of 9 ready</code>.</p><div class="prompt-box good"><span class="label">The check</span><span class="long" tabindex="0">cat &gt; ~/pellworth-check/check4.py &lt;&lt;'END_OF_FILE'
+"""Session 4 check. It replays all orders once more, changes nothing, and prints no addresses."""
+import io
+import subprocess
+import sys
+import tokenize
+from pathlib import Path
+
+LAB = Path.home() / "pellworth-check"
+WORK, PLAY = LAB / "work", LAB / "replay"
+sys.path.insert(0, str(LAB))
+sys.dont_write_bytecode = True
+try:
+    import replay
+except ImportError:
+    sys.exit("replay.py is missing. Copy it from the page again.")
+passed = 0
+
+
+def report(ok, good, bad, fix):
+    global passed
+    passed += bool(ok)
+    print(f"PASS  {good}" if ok else f"TODO  {bad}\n      {fix}")
+
+
+def run(*args):
+    """The output, or None if the command failed. A failure must never count as a pass."""
+    try:
+        r = subprocess.run(args, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout.rstrip() if r.returncode == 0 else None
+
+
+def comments(path):
+    """All comments and docstrings, so that the reason must stand in the code as text."""
+    try:
+        source = path.read_text()
+        return " ".join(t.string for t in tokenize.generate_tokens(io.StringIO(source).readline) if t.type in (tokenize.COMMENT, tokenize.STRING)).lower()
+    except (OSError, SyntaxError, tokenize.TokenError):
+        return ""
+
+
+old_status = run("git", "-C", str(LAB / "old"), "status", "--short")
+report(old_status is not None and not [r for r in old_status.splitlines() if not r.startswith("??")],
+       "The first copy of the old system is untouched", "The first copy is missing or changed", "To see it: git -C ~/pellworth-check/old status")
+report(run("agy", "login", "--status") is not None, "Antigravity is ready, and you are signed in", "Antigravity is missing, or you are not signed in",
+       "Run: source ~/pellworth-check/env.sh, then: agy login --no-browser")
+saved, mine, breaks = replay.read(replay.GOLDEN, {}), replay.read(replay.MINE, []), replay.read(PLAY / "breaks.json", [])
+honest, now = False, {}
+if saved:
+    try:
+        orders, answers = replay.everything()
+        honest = replay.play(LAB / "old", orders)[0] == answers
+        now = replay.compare(show=False)
+    except (RuntimeError, OSError, subprocess.TimeoutExpired) as e:
+        print(f"The replay stopped: {str(e)[:300]}")
+report(honest and len(saved["orders"]) == 1000, "1,000 old orders are saved, and the old code still says the same", "The old prices are missing or changed", "Run: python3 replay.py record")
+report(mine and len(breaks) == 8 and all(breaks), f"With {len(mine)} order of yours, the replay notices 8 of 8 breaks", f"The replay notices {sum(b &gt; 0 for b in breaks)} of 8 breaks",
+       "Run: python3 replay.py find, add one, then: python3 replay.py break")
+new = WORK / "shop" / "pricing2.py"
+changed = new.exists() and new.read_text() != (LAB / "old/shop/pricing2.py").read_text()
+report(changed and replay.read(PLAY / "tidy.json"), "The agent rewrote the price code", "The price code is still the old one", "Run: python3 tidy.py tidy")
+report(changed and now.get("different") == 0, f"The new code gives the same answer for all {now.get('orders', 0):,} orders", f"{now.get('different', 'Some')} orders are different now" if changed else "There is no new code to compare yet",
+       "Run: python3 tidy.py reason, then: python3 replay.py compare" if changed else "Run: python3 tidy.py tidy")
+words = comments(new)
+report("northpier" in words and "contract" in words, "The reason stands beside the special line", "Nobody can see yet why C-0417 is special", "Run: python3 tidy.py reason")
+status = run("git", "-C", str(WORK), "status", "--short")
+touched = (run("git", "-C", str(WORK), "log", "--format=", "--name-only", "-1") or "").split()
+report(status == "" and touched == ["shop/pricing2.py"], "The new version is saved in Git, and only one file changed", "The new version is not saved in Git, or other files changed too",
+       "Look: git -C ~/pellworth-check/work status. Take back any other file with: git -C ~/pellworth-check/work checkout FILE. Then do step 8")
+credits = replay.read(Path.home() / ".gemini/antigravity-cli/settings.json", {}).get("useG1Credits")
+report(credits is False, "It cannot spend AI credits when your limit is used up", "Paid AI credits are not switched off", "Run setup.sh again")
+
+print(f"\n{passed} of 9 ready")
+tidy, reason, history = (replay.read(PLAY / f"{n}.json", {}) for n in ("tidy", "reason", "history"))
+if tidy:
+    print("\nYour log, safe to share:")
+    print(f"  Breaks noticed: {sum(b &gt; 0 for b in breaks)} of 8, orders per break: {breaks}")
+    print(f"  Tidy: special line {'kept' if tidy['special_line'] else 'REMOVED'}, {tidy['lines']} lines, {tidy['tokens']:,} tokens, {tidy['seconds']:.0f} seconds")
+    for n, h in enumerate(history or [], 1):
+        print(f"  Compare {n}: {h['different']} of {h['orders']} different, {h['cents'] / 100:+.2f}, customers {', '.join(h['customers']) or 'none'}")
+    if reason:
+        print(f"  Reason: {reason['lines']} lines, {reason['tokens']:,} tokens, {reason['seconds']:.0f} seconds")
+    try:
+        import house
+        print("  Session 3, rules kept of 8: " + ", ".join(f"{k} {sum(sum(r['kept']) for r in house.finished(k)) / len(house.finished(k)):.1f}" for k in house.RUNS if house.finished(k)))
+    except (ImportError, KeyError):
+        pass
+sys.exit(passed != 9)
+END_OF_FILE</span></div><div class="prompt-box good"><span class="label">Check everything</span>source ~/pellworth-check/env.sh &amp;&amp; cd ~/pellworth-check
+python3 check4.py</div></div></div>
+    <div class="callout tip"><p><strong>If something fails.</strong> Every step is safe to run again, and <code>tidy.py tidy</code> always starts from the old file. If the agent changed a second file, take that one back with <code>git -C ~/pellworth-check/work checkout</code> and its name. If the special line stayed in step 5, your agent was careful. You still need step 7, because the reason is missing.</p></div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 5</h2><span class="tag exercise">15 min</span></div>
+    <ol>
+      <li><strong>Find a second edge.</strong> Free delivery in Singapore starts at 400.00. Is there an order exactly there? What would you add?</li>
+      <li><strong>Think of old code or an old spreadsheet at work.</strong> Where would you get 100 real cases, and what must you take out first?</li>
+      <li><strong>Leave the folder.</strong> Session 5 uses it again.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+    <div class="quiz-q" data-answer="3"><p class="qtext">1 · Old code has no tests, and nobody knows every rule in it. What do you do before an agent changes it?</p><button class="qopt" type="button">A · Ask the agent if the change is safe</button><button class="qopt" type="button">B · Write down what the code should do</button><button class="qopt" type="button">C · Change only a little at a time, and hope</button><button class="qopt" type="button">D · Save what it does today for many real cases</button><p class="qwhy">You cannot test against rules that nobody knows. But you can save today's behaviour, also the strange parts, and compare. Then every difference is a question that you can answer.</p></div><div class="quiz-q" data-answer="1"><p class="qtext">2 · 1,000 old orders give the same prices as before. Is the new code safe?</p><button class="qopt" type="button">A · Yes, 1,000 is enough for every case</button><button class="qopt" type="button">B · Only for cases like these orders, so also try the edges of each rule</button><button class="qopt" type="button">C · No, only 10,000 orders would be enough</button><button class="qopt" type="button">D · Yes, if the agent agrees</button><p class="qwhy">More of the same does not help when nobody ever ordered at the edge. Break the code on purpose: what your replay misses shows you which case to add.</p></div><div class="quiz-q" data-answer="2"><p class="qtext">3 · After the change, one customer pays 4 cents more. The agent says: "The old rounding was a mistake, and I corrected it." What now?</p><button class="qopt" type="button">A · Accept it, 4 cents are nothing</button><button class="qopt" type="button">B · Tell the customer that the price has changed</button><button class="qopt" type="button">C · Keep the old result, and find out who knows the reason</button><button class="qopt" type="button">D · Delete the customer from the replay</button><p class="qwhy">It may be a mistake, or a contract. The code cannot tell you. Until somebody knows, a change of the price is not tidying up.</p></div>
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+    <div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Characterization test: save today's behaviour first</span><span class="note"><a href="https://en.wikipedia.org/wiki/Characterization_test">Wikipedia</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Good practice with Antigravity's command</span><span class="note"><a href="https://antigravity.google/docs/cli/best-practices/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Permissions without a screen</span><span class="note"><a href="https://antigravity.google/docs/cli/headless/">Google docs</a>, read 27 December 2026</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Pellworth Parts</span><span class="note">Constructed example; the company, the people, the contract and the orders are invented</span></div></div>
+    <p>Helps with the Professional Agentic Architect exam: section 2.1 on using coding agents effectively.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2"><div class="cheat-item"><b>Before a change</b><span>Save what the old code does today, for many real cases.</span></div><div class="cheat-item"><b>Compare everything</b><span>Lines, discounts and fees, not only the total.</span></div><div class="cheat-item"><b>Test the test</b><span>Break the code on purpose. What slips through shows the hole.</span></div><div class="cheat-item"><b>The edge</b><span>Add your own case exactly where a rule changes.</span></div><div class="cheat-item"><b>A strange line</b><span>Keep it until somebody knows the reason. Then write the reason beside it.</span></div><div class="cheat-item"><b>Two different jobs</b><span>Tidying up changes no result. Changing a result is a decision.</span></div></div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Today you remembered to replay. Tomorrow somebody will forget. In session 5 a hook does it every time, a second agent reads the change, and you learn in which order a person should read it.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-google-coding-agents-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/enough.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
